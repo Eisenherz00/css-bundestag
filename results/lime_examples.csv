@@ -1,0 +1,33 @@
+period,speech_id,party,gov,p_gov,lime
+P1 CDU/CSU+SPD,ID1912901600,FDP,0,0.396,wäre -0.089; wichtig +0.081; Kollege +0.074; bin +0.073; Bundestagsfraktion +0.073; Minderausgabe -0.068; Berghegger -0.063; gemeinsam +0.046; beschließen +0.043; eigentlich -0.037
+P1 CDU/CSU+SPD,ID1919407400,CDU/CSU,1,0.856,Sozialdemokraten +0.057; Deshalb +0.055; Pandemie +0.052; dies +0.049; sage +0.048; natürlich +0.048; wichtig +0.041; vereinbart +0.038; Arbeit +0.034; Böckler -0.015
+P1 CDU/CSU+SPD,ID1917104000,SPD,1,0.744,denke +0.063; glaube +0.051; zukünftig +0.046; entlasten +0.046; Pflege +0.044; Deshalb +0.042; freue +0.040; beschlossen +0.039; wichtig +0.034; gut +0.032
+P1 CDU/CSU+SPD,ID192005800,SPD,1,0.601,herzlichen +0.061; vergangenen +0.056; organisieren +0.051; Herzlichen +0.049; Gute +0.048; SPD +0.044; Linke -0.042; Arbeit +0.042; dringend -0.021; Laut +0.000
+P1 CDU/CSU+SPD,ID192304400,FDP,0,0.288,Demokraten -0.161; Freien -0.081; Hubertus +0.063; glaube +0.062; Weg +0.058; natürlich +0.056; ändern -0.040; Arbeit +0.038; Denke +0.032; SPD +0.032
+P1 CDU/CSU+SPD,ID192302200,CDU/CSU,1,0.921,verehrten +0.076; Koalitionsvertrag +0.073; wichtig +0.059; mich +0.054; herzlichen +0.047; guten +0.043; gut +0.041; Bürger -0.014; sollte -0.006; EU -0.002
+P1 CDU/CSU+SPD,ID1923111500,AfD,0,0.237,Regierung -0.042; beschlossen +0.033; glaube +0.025; Ausschuss -0.021; Dies +0.020; unsere +0.019; wäre -0.019; Gesetz +0.019; bereits +0.019; gut +0.013
+P1 CDU/CSU+SPD,ID192606800,AfD,0,0.381,endlich -0.061; natürlich +0.058; beschlossen +0.053; unsere +0.049; freue +0.048; dies +0.047; Bundesregierung -0.040; Regierung -0.019; Bundeswehr -0.011; Überweisung -0.009
+P2 SPD+Greens+FDP,ID20908500,SPD,1,0.854,Pandemie +0.045; dafür +0.040; sorgen +0.040; besonders +0.040; genau +0.037; meinem +0.035; Herausforderungen +0.033; gut +0.028; Einzelhandel -0.015; SPD +0.002
+P2 SPD+Greens+FDP,ID206801300,DIE LINKE,0,0.228,Bundesregierung -0.111; bin +0.065; gut +0.045; Weg +0.041; warum -0.029; wäre -0.028; nichts -0.028; erleben -0.025; leider -0.022; müsste -0.017
+P2 SPD+Greens+FDP,ID207307800,FDP,1,0.756,Union +0.073; Demokraten +0.055; finde +0.053; beschließen +0.051; Koalition +0.044; Grünen -0.041; vereinbart +0.033; Gesellschaft +0.032; Bundesregierung -0.031; wäre -0.020
+P2 SPD+Greens+FDP,ID208808900,FDP,1,0.682,Arbeitsmarkt +0.074; Minister -0.049; Weg +0.047; wichtiger +0.042; Schritt +0.041; schaffen +0.041; finde +0.036; genau +0.026; sollen -0.023; Gesetzentwurf -0.009
+P2 SPD+Greens+FDP,ID206810500,BÜNDNIS 90/DIE GRÜNEN,1,0.67,wichtig +0.091; Union +0.079; investieren +0.050; Atomkraft +0.047; Krisen +0.035; Staatssekretär -0.025; soll -0.023; gekürzt -0.019; Stimmen -0.018; nichts -0.012
+P2 SPD+Greens+FDP,ID205912000,CDU/CSU,0,0.654,Bundesregierung -0.095; Union +0.073; Maßnahmen +0.065; Verhandlungen +0.057; Weg +0.053; bin +0.050; bitte -0.049; Regime +0.047; begrüßen -0.033; unserem -0.011
+P2 SPD+Greens+FDP,ID202402300,SPD,1,0.896,Union +0.061; freue +0.059; Pandemie +0.056; besonders +0.051; bin +0.049; Schritte +0.044; Ampel -0.030; Lauterbach -0.027; reichen -0.009; unserem -0.009
+P2 SPD+Greens+FDP,ID206614500,BÜNDNIS 90/DIE GRÜNEN,1,0.416,Schritt +0.042; zustimmen -0.040; besonders +0.040; Erfolg +0.038; Stellen +0.037; doch -0.029; Abgeordnete +0.027; allerdings -0.021; völlig -0.019; lediglich -0.018
+P3 SPD+Greens,ID2021009400,FDP,0,0.521,demokratischen +0.035; unter +0.029; Zukunft +0.026; würde +0.023; gehört +0.023; Europa +0.020; Wählern -0.017; liberalen -0.017; wählen -0.013; ihrer -0.011
+P3 SPD+Greens,ID2020403700,SPD,1,0.47,demokratischen +0.030; lassen +0.021; Ukraine +0.020; unterstützen +0.019; Bundeskanzler -0.017; Taurus -0.017; geehrte +0.016; diesen +0.016; Waffen -0.014; Bundeswehr -0.013
+P3 SPD+Greens,ID2020901700,SPD,1,0.644,Sicherheit +0.039; Europa +0.035; demokratischen +0.033; Fraktionen +0.028; Recht +0.026; Regeln +0.024; Tat -0.014; gegen -0.014; Richtige -0.001; ermordet -0.001
+P3 SPD+Greens,ID2021400800,SPD,1,0.79,demokratischen +0.049; Bürgerinnen +0.036; Europa +0.036; investieren +0.028; Verantwortung +0.027; Sicherheit +0.026; wichtig +0.023; Freiheit -0.004; Wer +0.001; unserem -0.001
+P3 SPD+Greens,ID2021011100,SPD,1,0.471,wichtig +0.045; Darum +0.031; Bürgerinnen +0.029; geehrte +0.018; verfassungswidrig -0.017; Erkenntnis -0.015; Gericht -0.012; Job -0.009; Laufe -0.009; Bundesverfassungsgericht -0.006
+P3 SPD+Greens,ID2020712300,DIE LINKE,0,0.472,finde +0.034; Verantwortung +0.025; Zusammenarbeit +0.020; Bundeswehr -0.019; Debatten +0.015; habe +0.015; waren +0.014; Soldaten -0.014; mindestens -0.011; Damen -0.005
+P3 SPD+Greens,ID2020403200,FDP,0,0.501,Europa +0.034; Bundeskanzler -0.029; Sicherheit +0.021; Zeiten +0.020; unterstützen +0.020; aller +0.016; Ukraine +0.015; neuen -0.013; gerade +0.011; Verantwortung +0.007
+P3 SPD+Greens,ID2021105400,SPD,1,0.612,Verantwortung +0.034; gemeinsam +0.031; Bürgerinnen +0.029; gucken +0.028; Gespräche +0.027; gerade +0.024; gibt +0.023; formuliert -0.017; Grünen -0.015; berichtet -0.012
+P4 CDU/CSU+SPD,ID219605800,SPD,1,0.7,Antrag +0.057; bereits +0.052; darauf +0.047; Anträge +0.041; mich +0.036; Deshalb +0.031; Weg +0.030; sollen -0.021; reiche -0.009; statt -0.008
+P4 CDU/CSU+SPD,ID217408500,BÜNDNIS 90/DIE GRÜNEN,0,0.19,setzen +0.056; fossilen -0.033; Merz -0.032; Herzlichen +0.030; leider -0.022; ausgerechnet -0.019; wäre -0.015; Ausschuss -0.012; Klingbeil -0.011; Stattdessen -0.003
+P4 CDU/CSU+SPD,ID215602600,SPD,1,0.898,Antrag +0.052; deshalb +0.040; geehrten +0.037; bereits +0.035; Bürgerinnen +0.034; gemeinsam +0.033; sowohl +0.033; gehört +0.031; CDU +0.005; Bürger -0.004
+P4 CDU/CSU+SPD,ID213107700,SPD,1,0.712,Antrag +0.068; Thema +0.064; endlich -0.048; etwas +0.045; mir +0.041; Verfassungsmäßigkeit +0.038; unseres +0.032; wichtiges +0.030; bin +0.027; Linke -0.021
+P4 CDU/CSU+SPD,ID215316200,CDU/CSU,1,0.875,verehrten +0.117; Deswegen +0.057; glaube +0.047; gemeinsam +0.047; wichtig +0.044; darauf +0.042; Fonds -0.032; sogenannte -0.008; wirklich -0.007; Geld -0.004
+P4 CDU/CSU+SPD,ID213407700,BÜNDNIS 90/DIE GRÜNEN,0,0.252,Debatte +0.074; Merz -0.071; Regierung -0.063; Europa +0.047; Koalition +0.045; endlich -0.041; Grüne -0.032; stattdessen -0.014; statt -0.010; Doch -0.006
+P4 CDU/CSU+SPD,ID211012800,SPD,1,0.479,Bürger -0.098; Bürgerinnen +0.083; deshalb +0.047; Antrag +0.043; Thema +0.043; eben +0.036; doch -0.024; Experten -0.012; stoppen -0.009; Tasche -0.006
+P4 CDU/CSU+SPD,ID211005000,CDU/CSU,1,0.507,unseres +0.066; bin +0.046; Anträge +0.044; Antrag +0.038; dankbar +0.029; Überlastung -0.028; Bundesregierung -0.026; Union -0.016; Politik -0.013; doch -0.009

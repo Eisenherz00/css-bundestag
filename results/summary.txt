@@ -1,0 +1,121 @@
+== RQ1: within-debate AUC (logistic regression, folds by debate)
+                     auc     lo     hi  n_debates
+all                0.949  0.946  0.952     4712.0
+P1 CDU/CSU+SPD     0.951  0.946  0.955     2072.0
+P2 SPD+Greens+FDP  0.948  0.943  0.952     1638.0
+P3 SPD+Greens      0.882  0.856  0.907       98.0
+P4 CDU/CSU+SPD     0.955  0.949  0.961      904.0
+
+== Checks (same measure, other runs)
+             auc     lo     hi  n_debates
+nb         0.933  0.930  0.935     4712.0
+speaker    0.926  0.922  0.929     4712.0
+shuffled   0.505  0.498  0.510     4712.0
+ministers  0.951  0.948  0.954     4757.0
+masked     0.937  0.934  0.940     4712.0
+
+== RQ2: per topic (debate counted for each label)
+                                                 auc     lo     hi  n_debates  auc_single_label  n_single_label
+topics                                                                                                         
+Energie                                        0.977  0.972  0.982      375.0             0.982              37
+Öffentliche Finanzen, Steuern und Abgaben      0.970  0.965  0.974      892.0             0.984             386
+Raumordnung, Bau- und Wohnungswesen            0.967  0.959  0.975      251.0             0.983              29
+Umwelt                                         0.967  0.959  0.974      389.0             0.962              46
+Wirtschaft                                     0.964  0.957  0.969      852.0             0.976              86
+Soziale Sicherung                              0.961  0.950  0.970      323.0             0.941              37
+Wissenschaft, Forschung und Technologie        0.960  0.950  0.969      181.0             0.966              19
+Arbeit und Beschäftigung                       0.960  0.952  0.966      387.0             0.958              42
+Medien, Kommunikation und Informationstechnik  0.959  0.947  0.968      337.0             0.983              23
+Verkehr                                        0.958  0.944  0.969      257.0             0.966              63
+Außenwirtschaft                                0.955  0.942  0.967      145.0             0.972               7
+Bildung und Erziehung                          0.954  0.944  0.965      226.0             0.951              26
+Staat und Verwaltung                           0.954  0.946  0.963      383.0             0.978              21
+Migration und Aufenthaltsrecht                 0.953  0.945  0.961      292.0             0.966              51
+Recht                                          0.953  0.946  0.960      683.0             0.957              37
+Entwicklungspolitik                            0.950  0.934  0.964      115.0             0.947              13
+Europapolitik und Europäische Union            0.948  0.936  0.958      359.0             0.966              28
+Gesellschaftspolitik, soziale Gruppen          0.948  0.940  0.955      486.0             0.941              45
+Landwirtschaft und Ernährung                   0.944  0.931  0.957      184.0             0.946              37
+Verteidigung                                   0.943  0.934  0.953      422.0             0.926              29
+Innere Sicherheit                              0.941  0.931  0.951      323.0             0.941              50
+Gesundheit                                     0.941  0.931  0.950      452.0             0.933             123
+Außenpolitik und internationale Beziehungen    0.935  0.928  0.942      691.0             0.918             103
+Kultur                                         0.926  0.907  0.943      129.0             0.904              13
+Bundestag                                      0.908  0.889  0.925      199.0             0.888              48
+Politisches Leben, Parteien                    0.903  0.884  0.922      180.0             0.864              14
+spread: {'sd_between_topics': np.float64(0.0173), 'null_mean': np.float64(0.0053), 'null_95': np.float64(0.0067), 'p': np.float64(0.001)}
+H2: {'contested': np.float64(0.9691), 'n_contested': 1387, 'cooperative': np.float64(0.9336), 'n_cooperative': 689, 'diff': np.float64(0.0354), 'lo': np.float64(0.0272), 'hi': np.float64(0.0428)}
+
+== RQ3: events (difference in differences of debate AUC)
+           event        date                    window  aff_before  aff_after  n_aff_before  n_aff_after  oth_before  oth_after    did     lo     hi  placebo_n  placebo_share_abs_ge
+0       Chemnitz  2018-08-26  2018-03-19 to 2018-12-16       0.959      0.924            17           23       0.956      0.960 -0.040 -0.089  0.013         87                 0.149
+1          Halle  2019-10-09  2019-04-08 to 2020-01-19       0.903      0.959            15           18       0.952      0.957  0.051 -0.019  0.129         87                 0.241
+2          Hanau  2020-02-19  2019-11-04 to 2020-06-21       0.959      0.975            16           14       0.954      0.948  0.022 -0.024  0.069         87                 0.667
+3   Hamas attack  2023-10-07  2023-05-08 to 2024-02-04       0.926      0.935            48           50       0.942      0.963 -0.012 -0.060  0.034         87                 0.586
+4  Budget ruling  2023-11-15  2023-06-19 to 2024-03-24       0.957      0.981            43           47       0.952      0.944  0.032 -0.001  0.069         87                 0.149
+
+== Leave one party out of training
+                party            period  n_debates  auc_party_in_training  auc_party_left_out
+              CDU/CSU    P1 CDU/CSU+SPD       2017                  0.960               0.930
+              CDU/CSU P2 SPD+Greens+FDP       1602                  0.922               0.757
+              CDU/CSU     P3 SPD+Greens         96                  0.856               0.730
+              CDU/CSU    P4 CDU/CSU+SPD        897                  0.959               0.933
+                  SPD    P1 CDU/CSU+SPD       1928                  0.946               0.911
+                  SPD P2 SPD+Greens+FDP       1535                  0.950               0.922
+                  SPD     P3 SPD+Greens         94                  0.865               0.798
+                  SPD    P4 CDU/CSU+SPD        876                  0.952               0.935
+                  AfD    P1 CDU/CSU+SPD       2065                  0.969               0.931
+                  AfD P2 SPD+Greens+FDP       1630                  0.987               0.963
+                  AfD     P3 SPD+Greens         97                  0.974               0.911
+                  AfD    P4 CDU/CSU+SPD        903                  0.979               0.911
+BÜNDNIS 90/DIE GRÜNEN    P1 CDU/CSU+SPD       1997                  0.937               0.891
+BÜNDNIS 90/DIE GRÜNEN P2 SPD+Greens+FDP       1507                  0.956               0.934
+BÜNDNIS 90/DIE GRÜNEN     P3 SPD+Greens         92                  0.900               0.850
+BÜNDNIS 90/DIE GRÜNEN    P4 CDU/CSU+SPD        891                  0.899               0.834
+                  FDP    P1 CDU/CSU+SPD       1985                  0.925               0.867
+                  FDP P2 SPD+Greens+FDP       1479                  0.932               0.900
+                  FDP     P3 SPD+Greens         90                  0.805               0.732
+            DIE LINKE    P1 CDU/CSU+SPD       1956                  0.967               0.949
+            DIE LINKE P2 SPD+Greens+FDP       1314                  0.953               0.892
+            DIE LINKE     P3 SPD+Greens         77                  0.903               0.848
+            DIE LINKE    P4 CDU/CSU+SPD        887                  0.977               0.964
+
+== Party pairs
+                                                                mean  size
+period            gov_party             opp_party                         
+P1 CDU/CSU+SPD    CDU/CSU               AfD                    0.977  2011
+                                        BÜNDNIS 90/DIE GRÜNEN  0.949  1952
+                                        DIE LINKE              0.975  1925
+                                        FDP                    0.937  1947
+                  SPD                   AfD                    0.965  1922
+                                        BÜNDNIS 90/DIE GRÜNEN  0.928  1896
+                                        DIE LINKE              0.965  1864
+                                        FDP                    0.916  1888
+P2 SPD+Greens+FDP BÜNDNIS 90/DIE GRÜNEN AfD                    0.990  1505
+                                        BSW                    0.993   104
+                                        CDU/CSU                0.935  1491
+                                        DIE LINKE              0.960  1255
+                  FDP                   AfD                    0.983  1476
+                                        BSW                    0.967   105
+                                        CDU/CSU                0.900  1465
+                                        DIE LINKE              0.940  1239
+                  SPD                   AfD                    0.988  1532
+                                        BSW                    0.977   107
+                                        CDU/CSU                0.926  1521
+                                        DIE LINKE              0.958  1280
+P3 SPD+Greens     BÜNDNIS 90/DIE GRÜNEN AfD                    0.971    91
+                                        BSW                    0.968    37
+                                        CDU/CSU                0.886    91
+                                        DIE LINKE              0.905    71
+                                        FDP                    0.815    85
+                  SPD                   AfD                    0.970    93
+                                        BSW                    0.979    36
+                                        CDU/CSU                0.838    93
+                                        DIE LINKE              0.900    75
+                                        FDP                    0.798    89
+P4 CDU/CSU+SPD    CDU/CSU               AfD                    0.983   896
+                                        BÜNDNIS 90/DIE GRÜNEN  0.907   885
+                                        DIE LINKE              0.980   883
+                  SPD                   AfD                    0.976   876
+                                        BÜNDNIS 90/DIE GRÜNEN  0.891   870
+                                        DIE LINKE              0.976   867

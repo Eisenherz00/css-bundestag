@@ -1,0 +1,46 @@
+Generalized linear model tree (family: binomial)
+
+Model formula:
+gov ~ score_c | finance + economy + foreign + law + society + 
+    health + defence + environment + labour + state + energy + 
+    europe + security + welfare + migration + bundestag + parties + 
+    type + initiator + period
+
+Fitted party:
+[1] root
+|   [2] type in other
+|   |   [3] initiator in none
+|   |   |   [4] period in P2 SPD+Greens+FDP, P3 SPD+Greens: n = 2556
+|   |   |       (Intercept)     score_c 
+|   |   |        -0.6498097   2.3683054 
+|   |   |   [5] period in P1 CDU/CSU+SPD, P4 CDU/CSU+SPD: n = 3577
+|   |   |       (Intercept)     score_c 
+|   |   |         -1.224037    1.868742 
+|   |   [6] initiator in federal government, parliament or Bundesrat: n = 2422
+|   |       (Intercept)     score_c 
+|   |       -0.06037154  2.43978365 
+|   [7] type in bill, motion, topical hour
+|   |   [8] period in P2 SPD+Greens+FDP: n = 14636
+|   |       (Intercept)     score_c 
+|   |         0.1167063   2.6751256 
+|   |   [9] period in P1 CDU/CSU+SPD, P3 SPD+Greens, P4 CDU/CSU+SPD
+|   |   |   [10] period in P1 CDU/CSU+SPD: n = 17389
+|   |   |       (Intercept)     score_c 
+|   |   |        -0.2112095   2.4662871 
+|   |   |   [11] period in P3 SPD+Greens, P4 CDU/CSU+SPD: n = 9623
+|   |   |       (Intercept)     score_c 
+|   |   |        -0.4269216   2.9512000 
+
+Number of inner nodes:    5
+Number of terminal nodes: 6
+Number of parameters per node: 2
+Objective function (negative log-likelihood): 12883.31
+
+Slope of score_c per terminal node (higher = sides easier to separate):
+   (Intercept) score_c
+4       -0.650   2.368
+5       -1.224   1.869
+6       -0.060   2.440
+8        0.117   2.675
+10      -0.211   2.466
+11      -0.427   2.951

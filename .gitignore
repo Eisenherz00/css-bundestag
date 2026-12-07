@@ -1,0 +1,20 @@
+data/raw/
+data/processed/
+.env
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+reference/
+
+# large intermediate results (rebuilt by scripts/03_classify.py and 04_evaluate.py)
+results/scores_*.csv
+results/mob_input.csv
+results/log_*.txt
+
+# old data backup and course materials (slides, notebooks with keys, nested repo): not published
+data/
+docs/
