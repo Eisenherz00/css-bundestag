@@ -1,0 +1,7 @@
+event,date,confirmed,best_rank,article,day,views
+Chemnitz,2018-08-26,True,4,Chemnitz,2018-08-28,40790
+Halle,2019-10-09,True,9,Anschlag_in_Halle_2019,2019-10-10,36138
+Hanau,2020-02-19,True,1,Hanau,2020-02-20,92924
+Hamas attack,2023-10-07,True,1,Gazastreifen,2023-10-07,158102
+Corona,2020-03-11,True,1,Coronavirus-Epidemie_2019/2020,2020-03-11,174087
+Ukraine invasion,2022-02-24,True,1,Wolodymyr_Selenskyj,2022-02-26,261370

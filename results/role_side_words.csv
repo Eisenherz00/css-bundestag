@@ -1,0 +1,101 @@
+category,rank,word,P1,P2,P4
+government in all periods,1,wichtig,4.52,3.73,3.17
+government in all periods,2,bin,4.85,4.46,2.98
+government in all periods,3,weg,3.94,3.27,2.87
+government in all periods,4,mich,3.87,3.87,2.48
+government in all periods,5,gemeinsam,2.36,3.14,2.8
+government in all periods,6,vereinbart,2.49,2.81,2.19
+government in all periods,7,dankbar,2.62,2.1,2.01
+government in all periods,8,arbeiten,1.96,3.02,2.19
+government in all periods,9,freue,2.63,4.11,1.86
+government in all periods,10,deswegen,2.05,1.79,2.2
+government in all periods,11,klar,1.83,1.77,1.97
+government in all periods,12,stärken,2.11,2.68,1.75
+government in all periods,13,bringen,2.08,1.81,1.74
+government in all periods,14,gute,3.54,1.94,1.7
+government in all periods,15,wichtige,2.03,2.53,1.68
+government in all periods,16,darauf,2.1,1.65,1.77
+government in all periods,17,herausforderungen,1.74,2.11,1.65
+government in all periods,18,möchte,1.9,1.91,1.6
+government in all periods,19,mir,2.57,1.73,1.59
+government in all periods,20,schaffen,1.59,2.33,1.79
+government in all periods,21,sicher,1.75,1.69,1.59
+government in all periods,22,sorgen,1.56,3.31,1.66
+government in all periods,23,debatte,1.55,1.55,3.03
+government in all periods,24,froh,1.89,2.78,1.49
+government in all periods,25,finde,1.83,2.85,1.49
+opposition in all periods,1,bundesregierung,-9.23,-5.55,-4.66
+opposition in all periods,2,regierung,-4.69,-4.43,-5.11
+opposition in all periods,3,doch,-2.87,-2.84,-3.1
+opposition in all periods,4,bürger,-2.8,-2.71,-4.16
+opposition in all periods,5,linke,-6.04,-5.95,-2.58
+opposition in all periods,6,fehlt,-3.43,-3.33,-2.18
+opposition in all periods,7,wäre,-4.16,-3.18,-2.12
+opposition in all periods,8,statt,-2.71,-2.12,-3.16
+opposition in all periods,9,soll,-2.03,-3.28,-2.12
+opposition in all periods,10,leider,-3.29,-2.56,-1.91
+opposition in all periods,11,ministerin,-3.33,-2.23,-1.88
+opposition in all periods,12,endlich,-9.82,-1.73,-5.95
+opposition in all periods,13,politik,-1.67,-2.15,-1.68
+opposition in all periods,14,zustimmen,-3.48,-3.05,-1.65
+opposition in all periods,15,nichts,-2.41,-3.27,-1.57
+opposition in all periods,16,warum,-3.74,-2.34,-1.54
+opposition in all periods,17,angekündigt,-1.49,-2.21,-1.48
+opposition in all periods,18,stattdessen,-2.42,-1.48,-2.64
+opposition in all periods,19,versprochen,-1.82,-2.22,-1.46
+opposition in all periods,20,dringend,-3.7,-1.97,-1.46
+opposition in all periods,21,braucht,-2.03,-1.45,-1.62
+opposition in all periods,22,abgelehnt,-2.01,-2.7,-1.44
+opposition in all periods,23,steuerzahler,-1.58,-1.44,-1.53
+opposition in all periods,24,wenig,-1.97,-1.82,-1.41
+opposition in all periods,25,begrüßen,-2.95,-3.23,-1.4
+"with CDU/CSU (gov P1, P4; opp P2)",1,geehrten,3.28,-4.01,3.62
+"with CDU/CSU (gov P1, P4; opp P2)",2,verehrten,5.68,-2.2,4.23
+"with CDU/CSU (gov P1, P4; opp P2)",3,herzlichen,5.16,-2.15,3.76
+"with CDU/CSU (gov P1, P4; opp P2)",4,kollegin,1.78,-1.72,1.46
+"with CDU/CSU (gov P1, P4; opp P2)",5,übrigen,2.66,-1.34,1.95
+"with CDU/CSU (gov P1, P4; opp P2)",6,insbesondere,1.95,-1.28,1.39
+"with CDU/CSU (gov P1, P4; opp P2)",7,themen,1.23,-1.41,1.51
+"with CDU/CSU (gov P1, P4; opp P2)",8,sage,3.47,-1.2,1.32
+"with CDU/CSU (gov P1, P4; opp P2)",9,will,1.4,-1.07,1.49
+"with CDU/CSU (gov P1, P4; opp P2)",10,unserem,1.5,-4.5,1.07
+"with CDU/CSU (gov P1, P4; opp P2)",11,dies,3.2,-1.06,1.45
+"with CDU/CSU (gov P1, P4; opp P2)",12,natürlich,3.82,-1.06,1.9
+"with CDU/CSU (gov P1, P4; opp P2)",13,bundesministerin,1.14,-1.12,0.95
+"with CDU/CSU (gov P1, P4; opp P2)",14,ausdruck,1.34,-1.19,0.93
+"with CDU/CSU (gov P1, P4; opp P2)",15,weise,1.18,-0.88,0.98
+"with CDU/CSU (gov P1, P4; opp P2)",16,entsprechend,2.35,-1.26,0.88
+"with CDU/CSU (gov P1, P4; opp P2)",17,amerika,0.91,-1.12,0.87
+"with CDU/CSU (gov P1, P4; opp P2)",18,zunächst,2.12,-0.88,0.81
+"with CDU/CSU (gov P1, P4; opp P2)",19,redner,0.94,-0.88,0.81
+"with CDU/CSU (gov P1, P4; opp P2)",20,legislaturperiode,1.62,-1.63,0.77
+"with CDU/CSU (gov P1, P4; opp P2)",21,insofern,3.17,-0.75,1.58
+"with CDU/CSU (gov P1, P4; opp P2)",22,zahl,0.88,-0.97,0.69
+"with CDU/CSU (gov P1, P4; opp P2)",23,jahres,0.69,-1.12,0.95
+"with CDU/CSU (gov P1, P4; opp P2)",24,hinweis,0.81,-0.8,0.69
+"with CDU/CSU (gov P1, P4; opp P2)",25,herzliches,1.59,-0.83,0.68
+"with Greens/FDP (opp P1, P4; gov P2)",1,klimakrise,-2.58,2.54,-1.86
+"with Greens/FDP (opp P1, P4; gov P2)",2,spahn,-1.62,2.53,-1.84
+"with Greens/FDP (opp P1, P4; gov P2)",3,längst,-1.58,1.64,-1.49
+"with Greens/FDP (opp P1, P4; gov P2)",4,expertinnen,-0.83,1.62,-0.91
+"with Greens/FDP (opp P1, P4; gov P2)",5,passieren,-0.82,0.77,-0.73
+"with Greens/FDP (opp P1, P4; gov P2)",6,trotzdem,-0.73,1.21,-0.89
+"with Greens/FDP (opp P1, P4; gov P2)",7,schuldenbremse,-0.83,1.07,-0.66
+"with Greens/FDP (opp P1, P4; gov P2)",8,krise,-1.53,0.94,-0.63
+"with Greens/FDP (opp P1, P4; gov P2)",9,zuschauer,-0.93,0.62,-0.87
+"with Greens/FDP (opp P1, P4; gov P2)",10,extrem,-0.97,1.11,-0.57
+"with Greens/FDP (opp P1, P4; gov P2)",11,abgeordnete,-0.56,2.04,-0.82
+"with Greens/FDP (opp P1, P4; gov P2)",12,zivilgesellschaft,-0.55,1.45,-0.67
+"with Greens/FDP (opp P1, P4; gov P2)",13,gäste,-1.21,0.72,-0.55
+"with Greens/FDP (opp P1, P4; gov P2)",14,subventionen,-1.28,0.64,-0.53
+"with Greens/FDP (opp P1, P4; gov P2)",15,leyen,-1.12,1.62,-0.52
+"with Greens/FDP (opp P1, P4; gov P2)",16,kriegen,-0.55,0.51,-0.63
+"with Greens/FDP (opp P1, P4; gov P2)",17,klima,-0.56,0.48,-0.98
+"with Greens/FDP (opp P1, P4; gov P2)",18,wo,-0.46,1.19,-0.7
+"with Greens/FDP (opp P1, P4; gov P2)",19,linnemann,-0.46,0.55,-0.69
+"with Greens/FDP (opp P1, P4; gov P2)",20,innenminister,-0.54,0.46,-0.45
+"with Greens/FDP (opp P1, P4; gov P2)",21,risiko,-0.43,0.85,-0.45
+"with Greens/FDP (opp P1, P4; gov P2)",22,niemand,-0.71,0.43,-0.9
+"with Greens/FDP (opp P1, P4; gov P2)",23,strategie,-0.76,0.42,-0.54
+"with Greens/FDP (opp P1, P4; gov P2)",24,funktionierende,-0.42,0.5,-0.45
+"with Greens/FDP (opp P1, P4; gov P2)",25,straße,-0.6,0.42,-0.53

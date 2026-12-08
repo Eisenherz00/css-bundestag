@@ -1,0 +1,9 @@
+train,test,pair,auc,lo,hi,pairs,debates
+P1,P2,new-gov vs new-opp,0.583,0.563,0.604,18519,1569
+P1,P3,new-gov vs new-opp,0.395,0.328,0.461,527,85
+P2,P1,new-gov vs new-opp,0.689,0.671,0.709,16401,1958
+P2,P4,new-gov vs new-opp,0.657,0.632,0.68,6551,885
+P3,P1,new-gov vs new-opp,0.579,0.559,0.6,7812,1937
+P3,P4,new-gov vs new-opp,0.491,0.468,0.513,6551,885
+P4,P2,new-gov vs new-opp,0.576,0.557,0.597,10308,1491
+P4,P3,new-gov vs new-opp,0.436,0.36,0.512,527,85

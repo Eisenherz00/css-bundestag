@@ -1,4 +1,4 @@
-# Telling government from opposition in the Bundestag
+# Seat or party? Government and opposition speech in the Bundestag
 
 Term paper project, Computational Social Science (LMU Munich, WS 2026/27).
 Research questions, hypotheses and measurement: see [DESIGN.md](DESIGN.md).
@@ -12,13 +12,17 @@ A DIP API key (https://dip.bundestag.de/über-dip/hilfe/api) goes into `.env` as
 python scripts/01_fetch_dip.py --start 2017-10-24 --end 2026-11-30 --snapshot dip_2026-12-07  # raw protocols, data/raw/
 python scripts/02_build_speeches.py   # data/processed/speeches.csv, debates.csv
 python scripts/03_classify.py         # out-of-fold classifier scores, results/scores_*.csv
-python scripts/04_evaluate.py         # within-debate AUC, RQ1-RQ3 and checks, results/*.csv
+python scripts/04_evaluate.py         # within-debate AUC, RQ1 and RQ4 with checks, results/*.csv
 python scripts/05_words.py            # weights, permutation importance, LIME
-Rscript scripts/06_mob.R              # model-based recursive partitioning (RQ2, exploratory)
+Rscript scripts/06_mob.R              # model-based recursive partitioning (RQ1, supplementary)
+python scripts/07_confirm_events.py   # events confirmed by German Wikipedia top-100 pages (Wikimedia API)
+python scripts/08_role_switch.py      # side or party: changes of side (RQ2, RQ3) and checks, results/role_*.csv
+python scripts/08_role_switch.py masked   # the same with names and camp words removed
 ```
 
 `data/` is not in the repository (raw downloads and derived tables); the scripts rebuild it.
 Small result tables are in `results/`.
+The workflow (git, README, one script per step, relative paths, fixed seeds, no API key in git) follows course lecture 1 (reproducible research).
 
 ## Data download (skip steps 01-02)
 
@@ -26,7 +30,7 @@ The prepared data is attached to the GitHub release
 [`data-v2`](https://github.com/Eisenherz00/css-bundestag/releases/tag/data-v2):
 
 ```bash
-python scripts/00_download_data.py         # data/processed/ -> run 03-06 directly
+python scripts/00_download_data.py         # data/processed/ -> run 03-08 directly
 python scripts/00_download_data.py --raw   # also data/raw/dip*/ -> run 02 without an API key
 ```
 

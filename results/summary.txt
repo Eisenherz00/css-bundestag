@@ -1,84 +1,153 @@
 == RQ1: within-debate AUC (logistic regression, folds by debate)
                      auc     lo     hi  n_debates
-all                0.949  0.946  0.952     4712.0
+all                0.949  0.947  0.952     4712.0
 P1 CDU/CSU+SPD     0.951  0.946  0.955     2072.0
 P2 SPD+Greens+FDP  0.948  0.943  0.952     1638.0
 P3 SPD+Greens      0.882  0.856  0.907       98.0
-P4 CDU/CSU+SPD     0.955  0.949  0.961      904.0
+P4 CDU/CSU+SPD     0.956  0.950  0.961      904.0
 
 == Checks (same measure, other runs)
              auc     lo     hi  n_debates
-nb         0.933  0.930  0.935     4712.0
-speaker    0.926  0.922  0.929     4712.0
-shuffled   0.505  0.498  0.510     4712.0
-ministers  0.951  0.948  0.954     4757.0
+nb         0.932  0.930  0.935     4712.0
+speaker    0.925  0.922  0.929     4712.0
+shuffled   0.506  0.499  0.512     4712.0
+ministers  0.951  0.948  0.953     4757.0
 masked     0.937  0.934  0.940     4712.0
 
-== RQ2: per topic (debate counted for each label)
+== RQ1: per topic (debate counted for each label)
                                                  auc     lo     hi  n_debates  auc_single_label  n_single_label
 topics                                                                                                         
-Energie                                        0.977  0.972  0.982      375.0             0.982              37
+Energie                                        0.977  0.972  0.982      375.0             0.981              37
 Öffentliche Finanzen, Steuern und Abgaben      0.970  0.965  0.974      892.0             0.984             386
-Raumordnung, Bau- und Wohnungswesen            0.967  0.959  0.975      251.0             0.983              29
-Umwelt                                         0.967  0.959  0.974      389.0             0.962              46
-Wirtschaft                                     0.964  0.957  0.969      852.0             0.976              86
-Soziale Sicherung                              0.961  0.950  0.970      323.0             0.941              37
-Wissenschaft, Forschung und Technologie        0.960  0.950  0.969      181.0             0.966              19
+Raumordnung, Bau- und Wohnungswesen            0.967  0.958  0.975      251.0             0.983              29
+Umwelt                                         0.966  0.958  0.974      389.0             0.962              46
+Wirtschaft                                     0.964  0.957  0.969      852.0             0.977              86
+Soziale Sicherung                              0.961  0.950  0.970      323.0             0.942              37
 Arbeit und Beschäftigung                       0.960  0.952  0.966      387.0             0.958              42
-Medien, Kommunikation und Informationstechnik  0.959  0.947  0.968      337.0             0.983              23
-Verkehr                                        0.958  0.944  0.969      257.0             0.966              63
-Außenwirtschaft                                0.955  0.942  0.967      145.0             0.972               7
-Bildung und Erziehung                          0.954  0.944  0.965      226.0             0.951              26
-Staat und Verwaltung                           0.954  0.946  0.963      383.0             0.978              21
-Migration und Aufenthaltsrecht                 0.953  0.945  0.961      292.0             0.966              51
-Recht                                          0.953  0.946  0.960      683.0             0.957              37
+Wissenschaft, Forschung und Technologie        0.959  0.949  0.969      181.0             0.966              19
+Medien, Kommunikation und Informationstechnik  0.959  0.947  0.968      337.0             0.984              23
+Verkehr                                        0.958  0.944  0.969      257.0             0.965              63
+Außenwirtschaft                                0.954  0.941  0.966      145.0             0.972               7
+Staat und Verwaltung                           0.954  0.945  0.962      383.0             0.978              21
+Bildung und Erziehung                          0.954  0.944  0.964      226.0             0.951              26
+Migration und Aufenthaltsrecht                 0.953  0.945  0.961      292.0             0.964              51
+Recht                                          0.953  0.946  0.960      683.0             0.955              37
 Entwicklungspolitik                            0.950  0.934  0.964      115.0             0.947              13
-Europapolitik und Europäische Union            0.948  0.936  0.958      359.0             0.966              28
-Gesellschaftspolitik, soziale Gruppen          0.948  0.940  0.955      486.0             0.941              45
-Landwirtschaft und Ernährung                   0.944  0.931  0.957      184.0             0.946              37
-Verteidigung                                   0.943  0.934  0.953      422.0             0.926              29
-Innere Sicherheit                              0.941  0.931  0.951      323.0             0.941              50
+Gesellschaftspolitik, soziale Gruppen          0.948  0.939  0.955      486.0             0.940              45
+Europapolitik und Europäische Union            0.947  0.935  0.958      359.0             0.966              28
+Landwirtschaft und Ernährung                   0.944  0.931  0.956      184.0             0.946              37
+Innere Sicherheit                              0.943  0.933  0.953      323.0             0.947              50
+Verteidigung                                   0.942  0.933  0.952      422.0             0.927              29
 Gesundheit                                     0.941  0.931  0.950      452.0             0.933             123
-Außenpolitik und internationale Beziehungen    0.935  0.928  0.942      691.0             0.918             103
-Kultur                                         0.926  0.907  0.943      129.0             0.904              13
-Bundestag                                      0.908  0.889  0.925      199.0             0.888              48
-Politisches Leben, Parteien                    0.903  0.884  0.922      180.0             0.864              14
-spread: {'sd_between_topics': np.float64(0.0173), 'null_mean': np.float64(0.0053), 'null_95': np.float64(0.0067), 'p': np.float64(0.001)}
-H2: {'contested': np.float64(0.9691), 'n_contested': 1387, 'cooperative': np.float64(0.9336), 'n_cooperative': 689, 'diff': np.float64(0.0354), 'lo': np.float64(0.0272), 'hi': np.float64(0.0428)}
+Außenpolitik und internationale Beziehungen    0.935  0.928  0.942      691.0             0.917             103
+Kultur                                         0.927  0.908  0.944      129.0             0.912              13
+Bundestag                                      0.909  0.892  0.926      199.0             0.892              48
+Politisches Leben, Parteien                    0.904  0.887  0.923      180.0             0.868              14
+spread: {'sd_between_topics': np.float64(0.0169), 'null_mean': np.float64(0.0053), 'null_95': np.float64(0.0067), 'p': np.float64(0.001)}
+H1b: {'contested': np.float64(0.969), 'n_contested': 1387, 'cooperative': np.float64(0.9332), 'n_cooperative': 689, 'diff': np.float64(0.0358), 'lo': np.float64(0.0275), 'hi': np.float64(0.0431)}
 
-== RQ3: events (difference in differences of debate AUC)
-           event        date                    window  aff_before  aff_after  n_aff_before  n_aff_after  oth_before  oth_after    did     lo     hi  placebo_n  placebo_share_abs_ge
-0       Chemnitz  2018-08-26  2018-03-19 to 2018-12-16       0.959      0.924            17           23       0.956      0.960 -0.040 -0.089  0.013         87                 0.149
-1          Halle  2019-10-09  2019-04-08 to 2020-01-19       0.903      0.959            15           18       0.952      0.957  0.051 -0.019  0.129         87                 0.241
-2          Hanau  2020-02-19  2019-11-04 to 2020-06-21       0.959      0.975            16           14       0.954      0.948  0.022 -0.024  0.069         87                 0.667
-3   Hamas attack  2023-10-07  2023-05-08 to 2024-02-04       0.926      0.935            48           50       0.942      0.963 -0.012 -0.060  0.034         87                 0.586
-4  Budget ruling  2023-11-15  2023-06-19 to 2024-03-24       0.957      0.981            43           47       0.952      0.944  0.032 -0.001  0.069         87                 0.149
+== Check: scores adjusted for speech length
+                                                 auc     lo     hi  n_debates
+all                                            0.940  0.937  0.943     4712.0
+Energie                                        0.970  0.964  0.976      375.0
+Öffentliche Finanzen, Steuern und Abgaben      0.965  0.959  0.969      892.0
+Raumordnung, Bau- und Wohnungswesen            0.960  0.950  0.970      251.0
+Wirtschaft                                     0.958  0.952  0.963      852.0
+Soziale Sicherung                              0.957  0.949  0.965      323.0
+Umwelt                                         0.956  0.946  0.965      389.0
+Wissenschaft, Forschung und Technologie        0.952  0.940  0.964      181.0
+Arbeit und Beschäftigung                       0.951  0.943  0.959      387.0
+Verkehr                                        0.951  0.938  0.963      257.0
+Bildung und Erziehung                          0.950  0.939  0.961      226.0
+Medien, Kommunikation und Informationstechnik  0.948  0.936  0.959      337.0
+Staat und Verwaltung                           0.942  0.933  0.952      383.0
+Migration und Aufenthaltsrecht                 0.941  0.931  0.951      292.0
+Gesellschaftspolitik, soziale Gruppen          0.941  0.932  0.949      486.0
+Entwicklungspolitik                            0.939  0.921  0.956      115.0
+Recht                                          0.938  0.930  0.946      683.0
+Europapolitik und Europäische Union            0.937  0.926  0.947      359.0
+Außenwirtschaft                                0.936  0.920  0.951      145.0
+Verteidigung                                   0.934  0.925  0.943      422.0
+Landwirtschaft und Ernährung                   0.934  0.918  0.947      184.0
+Gesundheit                                     0.930  0.920  0.940      452.0
+Innere Sicherheit                              0.927  0.915  0.938      323.0
+Außenpolitik und internationale Beziehungen    0.926  0.918  0.934      691.0
+Kultur                                         0.904  0.884  0.925      129.0
+Bundestag                                      0.899  0.879  0.916      199.0
+Politisches Leben, Parteien                    0.892  0.874  0.910      180.0
+spread: {'sd_between_topics': np.float64(0.0192), 'null_mean': np.float64(0.0057), 'null_95': np.float64(0.0073), 'p': np.float64(0.001)}
+H1b: {'contested': np.float64(0.9618), 'n_contested': 1387, 'cooperative': np.float64(0.9232), 'n_cooperative': 689, 'diff': np.float64(0.0386), 'lo': np.float64(0.0294), 'hi': np.float64(0.0478)}
+
+== RQ4: events (difference in differences of debate AUC)
+              event        date                    window  aff_before  aff_after  n_aff_before  n_aff_after  oth_before  oth_after    did     lo     hi  placebo_n  placebo_share_abs_ge
+0          Chemnitz  2018-08-26  2018-06-04 to 2018-10-21       0.976      0.939            11           11       0.960      0.972 -0.048 -0.095 -0.002        124                 0.169
+1             Halle  2019-10-09  2019-06-24 to 2019-11-17       0.824      0.975             6            6       0.959      0.954  0.156  0.043  0.323        122                 0.000
+2             Hanau  2020-02-19  2019-12-16 to 2020-04-26       0.955      0.994            13            7       0.959      0.956  0.043 -0.005  0.090        122                 0.361
+3      Hamas attack  2023-10-07  2023-07-03 to 2023-11-19       0.966      0.923            15           28       0.957      0.961 -0.046 -0.104  0.013        124                 0.161
+4            Corona  2020-03-11  2020-01-13 to 2020-05-10       0.944      0.958             8           28       0.951      0.971 -0.006 -0.081  0.105        124                 0.903
+5  Ukraine invasion  2022-02-24  2021-12-13 to 2022-04-10       0.921      0.931            10           13       0.940      0.960 -0.010 -0.127  0.103        124                 0.774
+
+== RQ4: eight sitting weeks before and after
+              event        date                    window  aff_before  aff_after  n_aff_before  n_aff_after  oth_before  oth_after    did     lo     hi  placebo_n  placebo_share_abs_ge              note
+0          Chemnitz  2018-08-26  2018-03-19 to 2018-12-16       0.959      0.924          17.0         23.0       0.956      0.960 -0.040 -0.091  0.015       73.0                 0.123               NaN
+1             Halle  2019-10-09  2019-04-08 to 2020-01-19       0.903      0.959          15.0         18.0       0.952      0.957  0.051 -0.020  0.134       73.0                 0.164               NaN
+2             Hanau  2020-02-19  2019-11-04 to 2020-06-21       0.959      0.975          16.0         14.0       0.954      0.948  0.022 -0.026  0.069       73.0                 0.658               NaN
+3      Hamas attack  2023-10-07  2023-05-08 to 2024-02-04       0.926      0.935          48.0         50.0       0.942      0.963 -0.012 -0.062  0.034       73.0                 0.562               NaN
+4            Corona  2020-03-11  2019-11-11 to 2020-07-05       0.970      0.952          15.0         55.0       0.956      0.950 -0.012 -0.063  0.055       73.0                 0.658               NaN
+5  Ukraine invasion         NaN                       NaN         NaN        NaN           NaN          NaN         NaN        NaN    NaN    NaN    NaN        NaN                   NaN  window not valid
+
+== RQ4: all events in one model (pooled difference in differences)
+                     set  n_events  n_rows    did     lo    hi
+              all events         6    1118 -0.002 -0.039 0.031
+        without Chemnitz         5     935  0.007 -0.033 0.046
+           without Halle         5     908 -0.019 -0.054 0.017
+           without Hanau         5     936 -0.009 -0.050 0.031
+    without Hamas attack         5     875  0.014 -0.026 0.058
+          without Corona         5     944 -0.002 -0.043 0.038
+without Ukraine invasion         5     992 -0.001 -0.039 0.034
+
+== RQ4: each side compared with itself (score in SD units; + = more government-like)
+      side               event  n_aff_before  n_aff_after    did     lo     hi
+government            Chemnitz            56           53 -0.275 -0.593  0.071
+government               Halle            30           38  0.205 -0.140  0.603
+government               Hanau            66           28  0.264 -0.092  0.609
+government        Hamas attack            80          162  0.220 -0.028  0.462
+government              Corona            43          118  0.297 -0.064  0.662
+government    Ukraine invasion            47           72  0.117 -0.271  0.458
+government all events (pooled)           322          471  0.141  0.002  0.286
+opposition            Chemnitz            60           53  0.300  0.073  0.532
+opposition               Halle            26           32 -0.469 -0.966 -0.145
+opposition               Hanau            62           32  0.215 -0.107  0.585
+opposition        Hamas attack            75          152 -0.094 -0.306  0.121
+opposition              Corona            43          120 -0.224 -0.585  0.268
+opposition    Ukraine invasion            51           70  0.135 -0.257  0.496
+opposition all events (pooled)           317          459 -0.007 -0.151  0.136
 
 == Leave one party out of training
                 party            period  n_debates  auc_party_in_training  auc_party_left_out
               CDU/CSU    P1 CDU/CSU+SPD       2017                  0.960               0.930
               CDU/CSU P2 SPD+Greens+FDP       1602                  0.922               0.757
               CDU/CSU     P3 SPD+Greens         96                  0.856               0.730
-              CDU/CSU    P4 CDU/CSU+SPD        897                  0.959               0.933
+              CDU/CSU    P4 CDU/CSU+SPD        897                  0.961               0.933
                   SPD    P1 CDU/CSU+SPD       1928                  0.946               0.911
                   SPD P2 SPD+Greens+FDP       1535                  0.950               0.922
                   SPD     P3 SPD+Greens         94                  0.865               0.798
-                  SPD    P4 CDU/CSU+SPD        876                  0.952               0.935
+                  SPD    P4 CDU/CSU+SPD        876                  0.952               0.934
                   AfD    P1 CDU/CSU+SPD       2065                  0.969               0.931
                   AfD P2 SPD+Greens+FDP       1630                  0.987               0.963
                   AfD     P3 SPD+Greens         97                  0.974               0.911
-                  AfD    P4 CDU/CSU+SPD        903                  0.979               0.911
+                  AfD    P4 CDU/CSU+SPD        903                  0.979               0.908
 BÜNDNIS 90/DIE GRÜNEN    P1 CDU/CSU+SPD       1997                  0.937               0.891
 BÜNDNIS 90/DIE GRÜNEN P2 SPD+Greens+FDP       1507                  0.956               0.934
 BÜNDNIS 90/DIE GRÜNEN     P3 SPD+Greens         92                  0.900               0.850
-BÜNDNIS 90/DIE GRÜNEN    P4 CDU/CSU+SPD        891                  0.899               0.834
+BÜNDNIS 90/DIE GRÜNEN    P4 CDU/CSU+SPD        891                  0.902               0.836
                   FDP    P1 CDU/CSU+SPD       1985                  0.925               0.867
                   FDP P2 SPD+Greens+FDP       1479                  0.932               0.900
                   FDP     P3 SPD+Greens         90                  0.805               0.732
             DIE LINKE    P1 CDU/CSU+SPD       1956                  0.967               0.949
             DIE LINKE P2 SPD+Greens+FDP       1314                  0.953               0.892
             DIE LINKE     P3 SPD+Greens         77                  0.903               0.848
-            DIE LINKE    P4 CDU/CSU+SPD        887                  0.977               0.964
+            DIE LINKE    P4 CDU/CSU+SPD        887                  0.979               0.965
 
 == Party pairs
                                                                 mean  size
@@ -114,8 +183,8 @@ P3 SPD+Greens     BÜNDNIS 90/DIE GRÜNEN AfD                    0.971    91
                                         DIE LINKE              0.900    75
                                         FDP                    0.798    89
 P4 CDU/CSU+SPD    CDU/CSU               AfD                    0.983   896
-                                        BÜNDNIS 90/DIE GRÜNEN  0.907   885
-                                        DIE LINKE              0.980   883
+                                        BÜNDNIS 90/DIE GRÜNEN  0.911   885
+                                        DIE LINKE              0.982   883
                   SPD                   AfD                    0.976   876
-                                        BÜNDNIS 90/DIE GRÜNEN  0.891   870
+                                        BÜNDNIS 90/DIE GRÜNEN  0.890   870
                                         DIE LINKE              0.976   867

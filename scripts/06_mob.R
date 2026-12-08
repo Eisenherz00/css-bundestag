@@ -1,4 +1,4 @@
-# Model-based recursive partitioning (MOB) for RQ2, supplementary and exploratory (DESIGN.md §5).
+# Model-based recursive partitioning (MOB) for RQ1 (topics), supplementary (DESIGN.md §5).
 #
 # Input:  results/mob_input.csv (scripts/04_evaluate.py): held-out score per speech, centred within debate
 # Output: results/mob_tree.txt, results/mob_tree.pdf

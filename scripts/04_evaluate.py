@@ -1,4 +1,4 @@
-"""Within-debate AUC and the analyses for RQ1-RQ3 (DESIGN.md §4-§6).
+"""Within-debate AUC: RQ1 (gap, topics) and RQ4 (external events), with checks (DESIGN.md §4-§6).
 
 Input:  results/scores_<run>.csv (scripts/03_classify.py), data/processed/debates.csv
 Output: results/*.csv tables and results/mob_input.csv (for scripts/06_mob.R); summary printed.
@@ -6,6 +6,9 @@ Output: results/*.csv tables and results/mob_input.csv (for scripts/06_mob.R); s
 Within-debate AUC of a debate: share of (government speech, opposition speech) pairs in which the
 government speech has the higher score (ties count 1/2). Groups of debates: unweighted mean of
 debate AUCs; 95% interval from a bootstrap over debates.
+RQ4 also pools all events in one difference-in-differences model (rq4_pooled), compares each side
+with itself before and after events (rq4_sides), and repeats the events with eight sitting weeks.
+Length check: scores adjusted for speech length (residual on log words, per period), RQ1 again.
 """
 
 from pathlib import Path
@@ -29,9 +32,10 @@ EVENTS = [  # name, date, affected Sachgebiete (DESIGN.md §5)
     ("Hanau", "2020-02-19", {"Innere Sicherheit"}),
     ("Hamas attack", "2023-10-07", {"Außenpolitik und internationale Beziehungen", "Verteidigung",
                                     "Europapolitik und Europäische Union"}),
-    ("Budget ruling", "2023-11-15", {"Öffentliche Finanzen, Steuern und Abgaben"}),
+    ("Corona", "2020-03-11", {"Gesundheit"}),
+    ("Ukraine invasion", "2022-02-24", {"Außenpolitik und internationale Beziehungen", "Verteidigung"}),
 ]
-WEEKS = 8
+WEEKS = 4  # sitting weeks before and after the event (about two calendar months each)
 # Windows must not contain an election, change of government or dissolution.
 BREAKS = ["2021-09-26", "2021-12-08", "2024-11-07", "2024-12-27", "2025-02-23", "2025-05-06"]
 
@@ -71,12 +75,26 @@ def load_run(run, deb):
     return sc, da
 
 
+def length_run(sc, deb):
+    """Main scores adjusted for speech length: residual of the score on log words, per period."""
+    nw = pd.read_csv(ROOT / "data/processed/speeches.csv", usecols=["speech_id", "n_words"])
+    sl = sc.merge(nw, on="speech_id")
+    x = np.log(sl.n_words)
+    for p, i in sl.groupby("period").groups.items():
+        sl.loc[i, "score"] = sl.score[i] - np.polyval(np.polyfit(x[i], sl.score[i], 1), x[i])
+    da = debate_auc(sl)
+    meta = sl.groupby("debate_id").agg(date=("date", "first"), period=("period", "first")).reset_index()
+    da = da.merge(meta, on="debate_id").merge(deb[["debate_id", "sachgebiet"]], on="debate_id", how="left")
+    da["topics"] = da.sachgebiet.fillna("").map(lambda s: set(s.split("; ")) - {""})
+    return sl, da
+
+
 def rq1(da):
     t = pd.concat({"all": summary(da.auc)} | {p: summary(g.auc) for p, g in da.groupby("period")}, axis=1).T
     return t
 
 
-def rq2(da):
+def rq1_topics(da):
     ex = da[["debate_id", "auc", "topics"]].explode("topics").dropna(subset=["topics"])
     big = ex.topics.value_counts()
     big = big[big >= MIN_DEBATES].index
@@ -96,7 +114,7 @@ def rq2(da):
         null.append(e[e.topics.isin(big)].groupby("topics").auc.mean().std())
     spread = {"sd_between_topics": obs, "null_mean": np.mean(null), "null_95": np.quantile(null, .95),
               "p": (np.sum(np.array(null) >= obs) + 1) / (B + 1)}
-    # H2: contested vs cooperative (debates in both groups are dropped).
+    # H1b: contested vs cooperative (debates in both groups are dropped).
     con = da.topics.map(lambda s: bool(s & CONTESTED))
     coo = da.topics.map(lambda s: bool(s & COOPERATIVE))
     d, lo, hi = diff_ci(da.auc[con & ~coo], da.auc[coo & ~con])
@@ -111,13 +129,13 @@ def sitting_weeks(dates):
     return d, d.dt.to_period("W-SUN")
 
 
-def window(da, date, weeks_of_day):
-    """Debates in the WEEKS sitting weeks before and after `date` (sitting days strictly before/after)."""
+def window(da, date, weeks_of_day, weeks=WEEKS):
+    """Debates in the `weeks` sitting weeks before and after `date` (sitting days strictly before/after)."""
     days, wk = weeks_of_day
     ev = pd.Timestamp(date)
-    before_w = sorted(set(wk[days < ev]))[-WEEKS:]
-    after_w = sorted(set(wk[days > ev]))[:WEEKS]
-    if len(before_w) < WEEKS or len(after_w) < WEEKS:
+    before_w = sorted(set(wk[days < ev]))[-weeks:]
+    after_w = sorted(set(wk[days > ev]))[:weeks]
+    if len(before_w) < weeks or len(after_w) < weeks:
         return None
     start, end = before_w[0].start_time, after_w[-1].end_time
     if any(start <= pd.Timestamp(b) <= end for b in BREAKS):
@@ -128,19 +146,19 @@ def window(da, date, weeks_of_day):
     return w, (start, end)
 
 
-def did(w, topics):
+def did(w, topics, y="auc"):
     aff = w.topics.map(lambda s: bool(s & topics))
-    m = lambda mask: w.auc[mask].mean()
+    m = lambda mask: w[y][mask].mean()
     return (m(aff & w.after) - m(aff & ~w.after)) - (m(~aff & w.after) - m(~aff & ~w.after)), aff
 
 
-def rq3(da, all_dates):
+def rq4(da, all_dates, weeks=WEEKS):
     wd = sitting_weeks(all_dates)
     days, wk = wd
     rows = []
     starts = sorted(set(w.start_time for w in wk))
     for name, date, topics in EVENTS:
-        res = window(da, date, wd)
+        res = window(da, date, wd, weeks)
         if res is None:
             rows.append({"event": name, "note": "window not valid"})
             continue
@@ -155,11 +173,10 @@ def rq3(da, all_dates):
         # that contains no real event.
         plac = []
         for st in starts:
-            if any(abs((st - pd.Timestamp(d)).days) <= 7 * 2 * WEEKS for _, d, _ in EVENTS):
+            r = window(da, st - pd.Timedelta(days=1), wd, weeks)
+            if r is None or any(r[1][0] <= pd.Timestamp(d) <= r[1][1] for _, d, _ in EVENTS):
                 continue
-            r = window(da, st - pd.Timedelta(days=1), wd)
-            if r is not None:
-                plac.append(did(r[0], topics)[0])
+            plac.append(did(r[0], topics)[0])
         plac = np.array([p for p in plac if np.isfinite(p)])
         rows.append({"event": name, "date": date, "window": f"{s.date()} to {e.date()}",
                      "aff_before": w.auc[aff & ~w.after].mean(), "aff_after": w.auc[aff & w.after].mean(),
@@ -167,6 +184,87 @@ def rq3(da, all_dates):
                      "oth_before": w.auc[~aff & ~w.after].mean(), "oth_after": w.auc[~aff & w.after].mean(),
                      "did": est, "lo": np.nanquantile(boot, .025), "hi": np.nanquantile(boot, .975),
                      "placebo_n": len(plac), "placebo_share_abs_ge": np.mean(np.abs(plac) >= abs(est))})
+    return pd.DataFrame(rows)
+
+
+def stacked(da, all_dates, events):
+    """Debates of all event windows stacked; a debate in two windows appears twice."""
+    wd = sitting_weeks(all_dates)
+    parts = []
+    for name, date, topics in events:
+        res = window(da, date, wd)
+        if res is not None:
+            w = res[0]
+            parts.append(w.assign(event=name, aff=w.topics.map(lambda s, t=topics: bool(s & t))))
+    return pd.concat(parts, ignore_index=True)
+
+
+def pooled_did(st, y="auc"):
+    """One difference-in-differences over all events: OLS of debate AUC on, per event, an
+    affected-topic level, an other-topic level and an after shift, plus one common
+    affected x after term. Its coefficient is the pooled DiD (a weighted mean of the event DiDs)."""
+    cols = []
+    for ev in st.event.unique():
+        e = (st.event == ev).values
+        cols += [e & st.aff.values, e & ~st.aff.values, e & st.after.values]
+    cols.append(st.aff.values & st.after.values)
+    X = np.column_stack(cols).astype(float)
+    return np.linalg.lstsq(X, st[y].values, rcond=None)[0][-1]
+
+
+def rq4_pooled(da, all_dates):
+    """Pooled DiD for all events and leaving out one event at a time.
+    95% interval: bootstrap over debates (clustered, so a debate in two windows is drawn once)."""
+    sets = {"all events": EVENTS}
+    sets |= {f"without {x[0]}": [y for y in EVENTS if y is not x] for x in EVENTS}
+    rows = []
+    for label, evs in sets.items():
+        st = stacked(da, all_dates, evs)
+        ids = st.debate_id.unique()
+        groups = {d: g for d, g in st.groupby("debate_id").groups.items()}
+        boot = []
+        for _ in range(B):
+            pick = rng.choice(ids, len(ids))
+            idx = np.concatenate([groups[d] for d in pick])
+            boot.append(pooled_did(st.loc[idx]))
+        rows.append({"set": label, "n_events": st.event.nunique(), "n_rows": len(st),
+                     "did": pooled_did(st), "lo": np.quantile(boot, .025), "hi": np.quantile(boot, .975)})
+    return pd.DataFrame(rows)
+
+
+def cluster_boot(st, stat):
+    """95% interval from a bootstrap over debates: a debate is drawn with all its rows."""
+    groups = st.groupby("debate_id").groups
+    ids = np.array(list(groups))
+    out = [stat(st.loc[np.concatenate([groups[d] for d in rng.choice(ids, len(ids))])]) for _ in range(B)]
+    return np.nanquantile(out, .025), np.nanquantile(out, .975)
+
+
+def rq4_sides(sc, da, all_dates):
+    """Does each side change relative to itself after an event?
+    Per speech, the held-out classifier score (how government-like the speech is), divided by its
+    standard deviation within the government period. Difference in differences as in RQ4, separately
+    for government and opposition speeches: positive = the side's speeches on affected topics became
+    more government-like than its speeches on other topics."""
+    sp = sc.merge(da[["debate_id", "topics"]], on="debate_id")
+    sp["z"] = sp.score / sp.groupby("period").score.transform("std")
+    wd = sitting_weeks(all_dates)
+    rows = []
+    for side, g in (("government", 1), ("opposition", 0)):
+        part = sp[sp.gov == g].reset_index(drop=True)
+        for name, date, topics in EVENTS:
+            res = window(part, date, wd)
+            if res is None:
+                continue
+            w = res[0].reset_index(drop=True)
+            est, aff = did(w, topics, "z")
+            lo, hi = cluster_boot(w, lambda b, t=topics: did(b, t, "z")[0])
+            rows.append({"side": side, "event": name, "n_aff_before": int((aff & ~w.after).sum()),
+                         "n_aff_after": int((aff & w.after).sum()), "did": est, "lo": lo, "hi": hi})
+        st = stacked(part, all_dates, EVENTS)
+        lo, hi = cluster_boot(st, lambda b: pooled_did(b, "z"))
+        rows.append({"side": side, "event": "all events (pooled)", "n_aff_before": int((st.aff & ~st.after).sum()),
+                     "n_aff_after": int((st.aff & st.after).sum()), "did": pooled_did(st, "z"), "lo": lo, "hi": hi})
     return pd.DataFrame(rows)
 
 
@@ -230,15 +328,31 @@ def main():
     if checks:
         ct = pd.DataFrame(checks).T; print(ct.round(3)); ct.to_csv(RES / "checks.csv")
 
-    print("\n== RQ2: per topic (debate counted for each label)")
-    t2, spread, h2 = rq2(da)
-    print(t2.round(3)); t2.to_csv(RES / "rq2_topics.csv")
+    print("\n== RQ1: per topic (debate counted for each label)")
+    t2, spread, h1b = rq1_topics(da)
+    print(t2.round(3)); t2.to_csv(RES / "rq1_topics.csv")
     print("spread:", {k: round(v, 4) for k, v in spread.items()})
-    print("H2:", {k: (round(v, 4) if isinstance(v, float) else v) for k, v in h2.items()})
-    pd.Series(spread | h2).to_csv(RES / "rq2_tests.csv")
+    print("H1b:", {k: (round(v, 4) if isinstance(v, float) else v) for k, v in h1b.items()})
+    pd.Series(spread | h1b).to_csv(RES / "rq1_topic_tests.csv")
 
-    print("\n== RQ3: events (difference in differences of debate AUC)")
-    t3 = rq3(da, all_dates); print(t3.round(3).to_string()); t3.to_csv(RES / "rq3_events.csv", index=False)
+    print("\n== Check: scores adjusted for speech length")
+    _, dl = length_run(sc, deb)
+    tl, spl, hl = rq1_topics(dl)
+    lt = pd.concat([rq1(dl).loc[["all"]], tl[["auc", "lo", "hi", "n_debates"]]])
+    lt.to_csv(RES / "rq1_length.csv")
+    print(lt.round(3).to_string())
+    print("spread:", {k: round(v, 4) for k, v in spl.items()})
+    print("H1b:", {k: (round(v, 4) if isinstance(v, float) else v) for k, v in hl.items()})
+    pd.Series(spl | hl).to_csv(RES / "rq1_length_tests.csv")
+
+    print("\n== RQ4: events (difference in differences of debate AUC)")
+    t3 = rq4(da, all_dates); print(t3.round(3).to_string()); t3.to_csv(RES / "rq4_events.csv", index=False)
+    print("\n== RQ4: eight sitting weeks before and after")
+    t8 = rq4(da, all_dates, weeks=8); print(t8.round(3).to_string()); t8.to_csv(RES / "rq4_events_8weeks.csv", index=False)
+    print("\n== RQ4: all events in one model (pooled difference in differences)")
+    tp = rq4_pooled(da, all_dates); print(tp.round(3).to_string(index=False)); tp.to_csv(RES / "rq4_pooled.csv", index=False)
+    print("\n== RQ4: each side compared with itself (score in SD units; + = more government-like)")
+    ts = rq4_sides(sc, da, all_dates); print(ts.round(3).to_string(index=False)); ts.to_csv(RES / "rq4_sides.csv", index=False)
 
     print("\n== Leave one party out of training")
     lp = lopo(sc)
