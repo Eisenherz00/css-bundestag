@@ -23,7 +23,7 @@ Small result tables are in `results/`.
 ## Data download (skip steps 01-02)
 
 The prepared data is attached to the GitHub release
-[`data-v1`](https://github.com/Eisenherz00/css-bundestag/releases/tag/data-v1):
+[`data-v2`](https://github.com/Eisenherz00/css-bundestag/releases/tag/data-v2):
 
 ```bash
 python scripts/00_download_data.py         # data/processed/ -> run 03-06 directly
@@ -32,7 +32,7 @@ python scripts/00_download_data.py --raw   # also data/raw/dip*/ -> run 02 witho
 
 | file | content |
 |---|---|
-| `speeches.csv.gz` (77 MB) | one row per speech, 19th-21st Bundestag, 24.10.2017-27.11.2026 (64,372 rows); `in_sample` marks the analysis sample |
+| `speeches.csv.gz` (77 MB) | one row per speech, 19th-21st Bundestag, 24.10.2017-27.11.2026 (64,371 rows); `in_sample` marks the analysis sample |
 | `debates.csv.gz` | one row per debate (agenda item of one sitting, 4,878 rows) |
 | `raw_dip.tar.gz` (133 MB) | DIP snapshots `dip/` and `dip_2026-12-07/`: protocol XML, procedures, procedure positions |
 

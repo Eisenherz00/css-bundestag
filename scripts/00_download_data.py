@@ -15,13 +15,13 @@ import tarfile
 import urllib.request
 from pathlib import Path
 
-TAG = "data-v1"
+TAG = "data-v2"
 URL = f"https://github.com/Eisenherz00/css-bundestag/releases/download/{TAG}"
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 SHA256 = {
-    "speeches.csv.gz": "74f5eaef0592e6091d7d31f1021a3f8bf148f63bdc236815307a50d0874c51fe",
-    "debates.csv.gz": "6b3e7a7bae1a65ee95470c633e026d17729678a48bd967da1a5bfd602c0fd5f5",
+    "speeches.csv.gz": "09497ac240484854c54c1a33b02fba23ef1796f8c74f1a4935ff5fd68dfe7542",
+    "debates.csv.gz": "f3f1187b66355ffb2e186b97f86b087fee6b131bb08f17fb96e311ec14921617",
     "raw_dip.tar.gz": "537038f5caa406aef039554d8c24b9ec9d9c8e28b8424672e2b5c309c1c88f4c",
 }
 

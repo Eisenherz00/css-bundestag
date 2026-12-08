@@ -101,6 +101,17 @@ def position(party, date):
     return "government" if party in gov else "opposition"
 
 
+def undouble(s):
+    """Some 21st-term XML repeats speaker fields ("SvenjaSvenja", "SPDSPD", id "11005217 999990074")."""
+    if s and len(s) % 2 == 0 and s[:len(s) // 2] == s[len(s) // 2:]:
+        return s[:len(s) // 2]
+    return s
+
+
+def clean_id(x):
+    return x.split()[0] if x and x.strip() else None
+
+
 def text_of(el):
     return re.sub(r"\s+", " ", "".join(el.itertext())).strip()
 
@@ -126,18 +137,19 @@ def parse_protocol(path):
 def parse_rede(rede, wp, nr, date, top_id, page):
     main = rede.find(".//redner")
     name = main.find("name")
-    get = lambda tag: re.sub(r"\s+", " ", name.findtext(tag) or "").strip() or None
-    sid = main.get("id")
+    fix = undouble if len((main.get("id") or "").split()) > 1 else (lambda s: s)  # doubled record
+    get = lambda tag: fix(re.sub(r"\s+", " ", name.findtext(tag) or "").strip()) or None
+    sid = clean_id(main.get("id"))
     speaker = " ".join(x for x in (get("titel"), get("vorname"), get("namenszusatz"), get("nachname")) if x)
     rolle_lang, rolle_kurz = get("rolle/rolle_lang"), get("rolle/rolle_kurz")
-    raw_party = name.findtext("fraktion")
+    raw_party = fix(name.findtext("fraktion"))
     owner, own, comments = sid, [], []
     for child in rede:
         if child.tag == "name":
             owner = "chair"
         elif child.tag == "p" and child.get("klasse") == "redner":
             r = child.find("redner")
-            owner = r.get("id") if r is not None else owner
+            owner = clean_id(r.get("id")) if r is not None else owner
         elif child.tag == "p" and owner == sid:
             own.append(text_of(child))
         elif child.tag == "kommentar" and owner == sid:
@@ -200,7 +212,7 @@ def main():
     for f in sorted(xml_files.values(), key=lambda p: int(p.stem)):
         rows.extend(parse_protocol(f))
     df = pd.DataFrame(rows)
-    df = df[(df.date >= START) & (df.date <= END)].copy()
+    df = df[(df.date >= START) & (df.date <= END) & (df.n_words > 0)].reset_index(drop=True)  # drop speeches without own text
 
     # Unclear party strings: speaker's most common group in the same term.
     clear = df[df.party.notna() & (df.party != "?")]
