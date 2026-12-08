@@ -6,6 +6,8 @@
 
 In parliamentary systems, votes split mainly along the line between government and opposition. Do speeches split the same way, and if so, is that because of who the speakers are or because of where they sit? This paper uses Bundestag plenary transcripts from October 2017 to November 2026. The language gap between government and opposition is measured by how well a classifier can tell their speeches apart from word use alone, comparing speeches only within the same debate. The period contains three changes of side: in December 2021 the Greens and the FDP entered government and the CDU/CSU left it; in November 2024 the FDP left; in May 2025 the CDU/CSU returned and the Greens left. The same members of parliament can therefore be observed on both sides. The paper asks how large the gap is, how much of it follows the side rather than the party, how fast a party's language changes after it switches, and whether external events move the gap.
 
+Results and the verdict on each hypothesis: [RESULTS.md](RESULTS.md).
+
 ## 1. Research questions
 
 **Background.** Roll-call votes in most legislatures split mainly between government and opposition, not along left and right (Hix & Noury 2016). Votes, however, are tightly controlled by the party groups, while access to the floor and the content of speeches leave more room (Proksch & Slapin 2015). Peterson & Spirling (2018) treat classification accuracy as a measure of polarisation, predicting MPs' party from their speeches in the UK House of Commons. For the Bundestag, Biessmann (2016, preprint) separated government from opposition speeches of the 17th and 18th terms with an F1 of about 0.85 to 0.87, on a random split of speeches, without holding debate or topic fixed, and without being able to tell side from party. A government party defends what has been decided; an opposition party questions it and asks for more. If this role shapes speech, a party's language should change when it changes sides, even though its members, its programme and its topics stay largely the same.
@@ -23,7 +25,8 @@ RQ2 uses the changes of side as natural comparisons; RQ2–RQ4 show associations
 
 Within one government period, "government" is always the same set of parties, so a gap could be party habit rather than the government–opposition divide. RQ2 separates the two with the changes of side.
 
-- **H1.** Within the same debate, separability is clearly above chance (within-debate AUC above 0.5).- **H1b.** Government and opposition speak more differently on topics where they disagree on basic goals than on topics where the parliament often acts together. *Contested* = Migration und Aufenthaltsrecht; Energie; Öffentliche Finanzen, Steuern und Abgaben. *Cooperative* = Außenpolitik und internationale Beziehungen; Verteidigung.
+- **H1.** Within the same debate, separability is clearly above chance (within-debate AUC above 0.5).
+- **H1b.** Government and opposition speak more differently on topics where they disagree on basic goals than on topics where the parliament often acts together. *Contested* = Migration und Aufenthaltsrecht; Energie; Öffentliche Finanzen, Steuern und Abgaben. *Cooperative* = Außenpolitik und internationale Beziehungen; Verteidigung.
 - **RQ2, competing hypotheses**:
   - **H2a, side:** a party's language follows its side. A model trained in one period rates speeches of a party that changed sides as belonging to its *new* side; the same MPs move towards the new side.
   - **H2b, party:** the language belongs to the party. A model trained in one period rates such speeches as belonging to the *old* side; the same MPs do not move.
@@ -35,12 +38,12 @@ Within one government period, "government" is always the same set of parties, so
 ## 3. Data
 
 - Official plenary protocols (DIP), 24.10.2017 to 30.11.2026 (first sitting of the 19th term to the last sitting before 30.11.2026, on 27.11.2026). Built by `scripts/01_fetch_dip.py` (download into dated snapshots under `data/raw/`) and `scripts/02_build_speeches.py` (tables in `data/processed/`). API requests, JSON and XML handling and pauses between requests follow the course API lab and web scraping exercise. Earlier data from the 18th term is left out: its protocols are not split into speeches and agenda items.
-- `speeches.csv`: 64,372 spoken speeches; `text` holds only the speaker's own words (chair, interposed questions by others and comments removed). Speeches only handed in for the record (Anlagen) are left out. `debates.csv`: 4,878 debates.
+- `speeches.csv`: 64,371 spoken speeches; `text` holds only the speaker's own words (chair, interposed questions by others and comments removed). Speeches only handed in for the record (Anlagen) are left out. `debates.csv`: 4,878 debates.
 - **Unit:** one speech. **Debate:** one agenda item of one sitting. It is linked to every procedure whose listed speeches it contains (same page and speaker).
 - **Included (main analysis):** ordinary members (`speaker_type == member`) with a government/opposition position and at least 100 own words.
 - **Excluded from the main analysis:** ministers, state secretaries and the chancellor (no position in the data; they speak in an executive role); chairs; representatives of the federal states; the parliamentary commissioner for the armed forces.
 - **Robustness:** ministers and the chancellor added to the government side (see §6).
-- **Main sample (`in_sample`):** 50,203 speeches in 4,712 debates that have at least one included speech from each side.
+- **Main sample (`in_sample`):** 50,213 speeches in 4,712 debates that have at least one included speech from each side.
 - **Government periods** (by sitting date): P1 CDU/CSU and SPD until 07.12.2021, including the caretaker weeks after the 2021 election; P2 SPD, Greens and FDP from 08.12.2021 (Scholz elected); P3 SPD and Greens from 07.11.2024 (Scholz announced Lindner's dismissal on 06.11.2024; the FDP ministers left office on 07.11.2024); P4 CDU/CSU and SPD from 06.05.2025 (Merz elected). All other groups (incl. BSW and Die Linke as groups) are opposition; members without a group have no position.
 - **Changes of side:**
 
