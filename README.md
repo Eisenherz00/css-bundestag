@@ -1,7 +1,12 @@
 # Seat or party? Government and opposition speech in the Bundestag
 
 Term paper project, Computational Social Science (LMU Munich, WS 2026/27).
-Research questions, hypotheses and measurement: see [DESIGN.md](DESIGN.md).
+Research questions, hypotheses and measurement: [DESIGN.md](DESIGN.md).
+Results, hypothesis by hypothesis: [RESULTS.md](RESULTS.md).
+
+**In short:** within the same debate, government and opposition speeches are easy to tell apart (AUC 0.95). When a party changes sides, the same MPs move about half of the gap (40-70%) towards their new side; the other half stays with the party. Parties entering government move fast, starting before they take office; parties leaving move later and less clearly. External events (attacks, COVID-19, the invasion of Ukraine) do not measurably move the gap.
+
+![Side or party](results/fig_side.png)
 
 ## Reproduce
 
@@ -18,7 +23,7 @@ Rscript scripts/06_mob.R              # model-based recursive partitioning (RQ1,
 python scripts/07_confirm_events.py   # events confirmed by German Wikipedia top-100 pages (Wikimedia API)
 python scripts/08_role_switch.py      # side or party: changes of side (RQ2, RQ3) and checks, results/role_*.csv
 python scripts/08_role_switch.py masked   # the same with names and camp words removed
-python scripts/09_figures.py          # figures, results/fig_*.png and .pdf
+python scripts/09_figures.py          # figures: fig_side (RQ2), fig_speed (RQ3), results/fig_*.png and .pdf
 ```
 
 `data/` is not in the repository (raw downloads and derived tables); the scripts rebuild it.
