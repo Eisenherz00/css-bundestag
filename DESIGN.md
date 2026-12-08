@@ -58,7 +58,7 @@ Within one government period, "government" is always the same set of parties, so
 
 ## 4. Measurement
 
-Following the four levels of Adcock & Collier (2001), as in the course exercise on research questions, hypotheses and measures. Using classifier performance to measure a language difference follows the example there, Ball (2022):
+Following the four levels of Adcock & Collier (2001), as in the course exercise on research questions, hypotheses and measures. Classification performance as a substantive measure of how different two groups' language is follows Peterson & Spirling (2018); the course exercise gives an applied example, Ball (2022):
 
 | Level | In this study |
 |---|---|
