@@ -18,6 +18,7 @@ Rscript scripts/06_mob.R              # model-based recursive partitioning (RQ1,
 python scripts/07_confirm_events.py   # events confirmed by German Wikipedia top-100 pages (Wikimedia API)
 python scripts/08_role_switch.py      # side or party: changes of side (RQ2, RQ3) and checks, results/role_*.csv
 python scripts/08_role_switch.py masked   # the same with names and camp words removed
+python scripts/09_figures.py          # figures, results/fig_*.png and .pdf
 ```
 
 `data/` is not in the repository (raw downloads and derived tables); the scripts rebuild it.
