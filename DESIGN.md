@@ -14,7 +14,7 @@ In parliamentary systems, votes split mainly along the line between government a
 
 - **RQ1 (descriptive):** Within the same debate, can speeches by government members be told apart from speeches by opposition members from their words alone, how well, and on which official policy topics (Sachgebiete) most and least?
 - **RQ2 (core, comparative):** When a party changes sides, does its members' language move to the new side? How much of the gap follows the side and how much stays with the party?
-- **RQ3 (comparative):** How quickly does language change after a party leaves government (FDP, 07.11.2024)?
+- **RQ3 (comparative):** How quickly does a party's language change after it changes sides: at once when the new government takes office, or gradually over the following months?
 - **RQ4 (relationship, contrast):** Does the gap on a topic change in the weeks after a major external event affecting that topic, compared with topics the event does not affect?
 
 RQ2 uses the changes of side as natural comparisons; RQ2–RQ4 show associations in time, not proven causal effects. The question types follow the course exercise on research questions, hypotheses and measures.
@@ -27,7 +27,7 @@ Within one government period, "government" is always the same set of parties, so
 - **RQ2, competing hypotheses**:
   - **H2a, side:** a party's language follows its side. A model trained in one period rates speeches of a party that changed sides as belonging to its *new* side; the same MPs move towards the new side.
   - **H2b, party:** the language belongs to the party. A model trained in one period rates such speeches as belonging to the *old* side; the same MPs do not move.
-- **H3.** After leaving government, FDP members' language moves towards the opposition within a few sitting weeks, not only gradually up to the election.
+- **H3.** Most of the move is made within the first two sitting weeks after the change of side, for parties entering and leaving government alike.
 - **RQ4, competing hypotheses**:
   - **H4a, rally effect:** after an event that threatens the country, the camps move closer together, so separability falls on the affected topic (Mueller 1970).
   - **H4b, conflict effect:** the event raises the stakes of the topic, the opposition uses it to attack the government, so separability rises on the affected topic.
@@ -75,7 +75,7 @@ Following the four levels of Adcock & Collier (2001), as in the course exercise 
 - **RQ1:** within-debate AUC over all debates and per period. Per Sachgebiet: only topics with at least 100 sample debates (26 of 28; Sport and Deutsche Einheit drop out). A debate counts for each of its labels; check with single-label debates only. Is the spread between topics larger than when topic labels are shuffled across debates (permutation test, course lecture 5)? H1b: contested against cooperative topics. Results also as "x in 100 pairs wrong".
   - **Supplementary (MOB, Zeileis et al. 2008; course lecture 5):** a model-based tree on the held-out scores, splitting by topic labels, period, procedure type and initiator, as exploration (`scripts/06_mob.R`). Speeches in one debate are not independent, so the split tests are too liberal; read as exploration only.
 - **RQ2** (`scripts/08_role_switch.py`): (b) for every ordered pair of periods, focusing on pairs where both parties changed sides; (c) for each change of side, scored by each model that is neither before nor after. Main evidence: the 2024 FDP change (same parliament); the 2021 and 2025 changes as further cases, restricted to MPs present on both sides.
-- **RQ3:** weekly mean centred score of FDP speeches from May 2024 to the dissolution, scaled so that 0 = AfD, CDU/CSU and Die Linke and 1 = SPD and Greens before 07.11.2024. Scored by the P1 and P4 models (neither contains the switch; P4 has no FDP).
+- **RQ3** (`scripts/08_role_switch.py`): all six moves of a party (three changes of side), MPs with at least three speeches on each side. Per sitting week, the switchers' score centred within debate, scaled so that 0 = the parties that stayed in opposition in the same week and 1 = the parties that stayed in government (gap of the six sitting weeks before). Scored by the models of the other large periods (Dec 2021: P4; Nov 2024: P1, P4; May 2025: P1, P2). Four blocks: the six sitting weeks before the election (2021, 2025) or the exit (2024); the caretaker weeks between election and new government; sitting weeks 1–2 of the new government; sitting weeks 3–6. Speed = share of the move from "before" to "weeks 3–6" already made in weeks 1–2. Main evidence: the 2024 FDP exit (no election in between); in 2021 and 2025 the caretaker weeks also show whether the move starts before the new government takes office.
 - **RQ4 (contrast):** compare the change in separability (after minus before) on affected topics with the change on all other topics (difference in differences).
   - **Events:** Chemnitz (26.08.2018), Halle (09.10.2019), Hanau (19.02.2020), Hamas attack (07.10.2023), COVID-19 (11.03.2020, declared a pandemic by the WHO), invasion of Ukraine (24.02.2022). Chosen from external sources only.
   - **Confirmation by public attention** (`scripts/07_confirm_events.py`): on the event day or one of the 7 days after it, an article about the event is among the 100 most-viewed articles of German Wikipedia. Ranks rather than raw views, because total traffic changes over the years.
@@ -106,14 +106,13 @@ Reliability and validity of the measure follow course lecture 1 and the course e
 - Separability depends on the classifier, its settings and the amount of data, not only on real language differences (as noted by Ball 2022). P3 is short (about 1,100 speeches) and falls in an election campaign; models trained on it and tests on it are weak and are reported as such.
 - Word counts ignore negation, quotation and irony.
 - The 2021 and 2025 changes of side come with an election: new members and a new agenda. The same-MP comparison and the comparison with parties that kept their side remove much of this, but not differences between topics that only the new government brings up.
-- The FDP was in government in an unusually open conflict with its partners, so its shift in 2024 may be smaller than for a typical change of side; only one change of side within a parliament is available.
+- The FDP was in government in an unusually open conflict with its partners, so its shift in 2024 may be smaller than for a typical change of side; only one change of side within a parliament is available. In 2021 and 2025 the months between election and new government contain few sittings, so the caretaker block is small, and "after" also means a new parliament.
 - Topics overlap (several labels per debate) and differ in who speaks and what is tabled.
 - RQ4: few debates per event and topic; the Hanau and COVID-19 windows overlap; after COVID-19 and the invasion of Ukraine many debates on other topics (health, energy, public finance) also dealt with the event, so the comparison group is affected too.
 
 ## 8. Open questions
 
 - Whether ministers, scored by the same models, sound more "government-like" than their own party's MPs (a further role comparison inside the government side).
-- Whether the speed of change after December 2021 can be shown week by week, given the long break between election and new government.
 
 ## 9. Paper structure
 
@@ -122,7 +121,7 @@ Reliability and validity of the measure follow course lecture 1 and the course e
 3. Measuring the gap: within-debate classification, transfer, same MPs
 4. RQ1: how large is the gap, and on which topics
 5. RQ2: does the language follow the side?
-6. RQ3: how fast? The FDP in November 2024
+6. RQ3: how fast? Six moves week by week
 7. RQ4: external events as contrast
 8. Discussion and limits
 9. Conclusion

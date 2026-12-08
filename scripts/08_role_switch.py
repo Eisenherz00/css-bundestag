@@ -13,8 +13,11 @@ within_mp    (RQ2) for each change of side, a model of a third period (neither b
              (MPs with at least 3 speeches on each side). Change of switchers minus change of MPs whose
              party kept its side, divided by the government-opposition gap of the parties that kept
              their side before the change (0 = no move, 1 = moved the whole gap).
-fdp_weekly   (RQ3) weekly mean centred score of FDP speeches around 07.11.2024, scaled so that
-             0 = AfD, CDU/CSU and Die Linke and 1 = SPD and Greens before 07.11.2024.
+weekly       (RQ3) for each change of side and switching party: sitting week by sitting week, the
+speed        level of the switchers' score (same MPs on both sides), centred within debate and scaled
+             so that 0 = parties that stayed in opposition, 1 = parties that stayed in government
+             (six sitting weeks before). speed: blocks before / caretaker weeks / sitting weeks 1-2 /
+             sitting weeks 3-6 of the new government, and the share of the move made in weeks 1-2.
 
 Checks (main run only):
 side_words       word weights of the P1, P2 and P4 models: words on the same side in all three
@@ -150,23 +153,72 @@ def within_mp(d, S, side, length=False):
     return pd.DataFrame(rows)
 
 
-def fdp_weekly(d, S):
-    rows = []
-    w = d[(d.date >= "2024-05-01") & (d.date <= "2025-03-25")].copy()
-    partners, opp = ["SPD", GREENS], ["AfD", "CDU/CSU", "DIE LINKE"]
-    w["week"] = pd.to_datetime(w.date).dt.to_period("W").dt.start_time.dt.date
-    for m in ["P1", "P4"]:
-        w["score"] = S[m][w.index]
-        w["c"] = centred(w)
-        pre = w[w.date < "2024-11-07"]
-        gap = pre[pre.party.isin(partners)].c.mean() - pre[pre.party.isin(opp)].c.mean()
-        for wk, x in w.groupby("week"):
-            f = x[x.party == "FDP"].c
-            if len(f) < 3:
-                continue
-            rows.append(dict(scored_by=m, week=wk, n_fdp=len(f),
-                             fdp=round((f.mean() - x[x.party.isin(opp)].c.mean()) / gap, 2)))
-    return pd.DataFrame(rows)
+# Change of side: date of the new government, and the start of the caretaker weeks (election day)
+# before it, when there was one. Weekly analysis uses scoring models of other periods except P3.
+SWITCH = {"Dec 2021": ("2021-12-08", "2021-09-26"), "Nov 2024": ("2024-11-07", "2024-11-07"),
+          "May 2025": ("2025-05-06", "2025-02-23")}
+WEEKS_BEFORE, EARLY, LATER = 6, 2, 6  # sitting weeks: before; 1-2 after; 3-6 after
+
+
+def weekly(d, S, side):
+    """Per change of side, switching party, scoring model and sitting week: level of the switchers'
+    centred score, scaled so that 0 = parties that stayed in opposition and 1 = parties that stayed in
+    government (gap of the six sitting weeks before). Only MPs with at least 3 speeches on each side
+    of the change. Blocks: before (6 sitting weeks before the election or exit), caretaker (election
+    to new government), early (sitting weeks 1-2 of the new government), later (sitting weeks 3-6)."""
+    rows, blocks = [], []
+    for name, a, b in CHANGES:
+        start, election = SWITCH[name]
+        g0 = d[d.per.isin([a, b])]
+        n = g0.groupby(["speaker_id", "per"]).size().unstack()
+        both = set(n.index[(n[a] >= 3) & (n[b] >= 3)])
+        grp = groups_of(a, b, side, g0.party.unique())
+        for m in [p for p in PERS if p not in (a, b, "P3")]:
+            g = g0.assign(score=S[m][d.per.isin([a, b]).values])
+            g["c"] = centred(g)
+            g["grp"] = g.party.map(grp)
+            g["phase"] = np.where(g.date < election, "before", np.where(g.date < start, "caretaker", "after"))
+            g["week"] = pd.to_datetime(g.date).dt.to_period("W").dt.start_time.dt.date
+            wk_b = sorted(g[g.phase == "before"].week.unique())[-WEEKS_BEFORE:]
+            wk_a = sorted(g[g.phase == "after"].week.unique())
+            g = g[(g.phase == "caretaker") | ((g.phase == "before") & g.week.isin(wk_b))
+                  | ((g.phase == "after") & g.week.isin(wk_a[:LATER]))].copy()
+            g["n_after"] = g.week.map({w: i + 1 for i, w in enumerate(wk_a)})
+            g["block"] = np.select([g.phase == "before", g.phase == "caretaker", g.n_after <= EARLY],
+                                   ["before", "caretaker", "early"], "later")
+            pre = g[g.phase == "before"]
+            gap = pre[pre.grp == "stayed-gov"].c.mean() - pre[pre.grp == "stayed-opp"].c.mean()
+            for party in sorted(p for p, v in grp.items() if v in ("opp->gov", "gov->opp")):
+                sw = g.speaker_id.isin(both) & (g.party == party)
+
+                def level(x, swx):
+                    return (x[swx].c.mean() - x[x.grp == "stayed-opp"].c.mean()) / gap
+
+                for (ph, wk), x in g.groupby(["phase", "week"]):
+                    if (sw[x.index]).sum() >= 3:
+                        rows.append(dict(change=name, party=party, direction=grp[party], scored_by=m, phase=ph,
+                                         week=wk, after_week=x.n_after.iloc[0] if ph == "after" else np.nan,
+                                         n_speeches=int(sw[x.index].sum()), level=round(level(x, sw[x.index]), 2)))
+                for bl in ["before", "caretaker", "early", "later"]:
+                    x = g[g.block == bl].reset_index(drop=True)
+                    swx = sw[g.block == bl].reset_index(drop=True)
+                    if swx.sum() < 3:
+                        continue
+                    idx = x.groupby("debate_id").indices
+                    ids = np.array(list(idx))
+                    bs = []
+                    for _ in range(B):
+                        pick = np.concatenate([idx[i] for i in rng.choice(ids, len(ids))])
+                        bs.append(level(x.iloc[pick].reset_index(drop=True), swx.iloc[pick].reset_index(drop=True)))
+                    blocks.append(dict(change=name, party=party, direction=grp[party], scored_by=m, block=bl,
+                                       n_speeches=int(swx.sum()), level=round(level(x, swx), 2),
+                                       lo=round(np.nanquantile(bs, .025), 2), hi=round(np.nanquantile(bs, .975), 2)))
+    bl = pd.DataFrame(blocks)
+    # Share of the move (before -> later) already made in sitting weeks 1-2.
+    wide = bl.pivot_table(index=["change", "party", "scored_by"], columns="block", values="level")
+    share = ((wide.early - wide.before) / (wide.later - wide.before)).round(2).rename("early_share_of_move")
+    bl = bl.merge(share.reset_index(), on=["change", "party", "scored_by"])
+    return pd.DataFrame(rows), bl
 
 
 def side_words(models, n=25):
@@ -242,7 +294,9 @@ def main():
     models, S = fit(d)
     show("transfer", transfer(d, S, side), tag)
     show("within_mp", within_mp(d, S, side), tag)
-    show("fdp_weekly", fdp_weekly(d, S), tag)
+    wk, bl = weekly(d, S, side)
+    show("weekly", wk, tag)
+    show("speed", bl, tag)
     if masked:
         return
     show("side_words", side_words(models))

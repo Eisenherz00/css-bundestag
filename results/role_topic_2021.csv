@@ -1,51 +1,51 @@
 topic,group,debates,speeches_switchers,share_of_gap,lo,hi
-"Öffentliche Finanzen, Steuern und Abgaben",opp->gov,663,1288,0.75,0.66,0.83
-"Öffentliche Finanzen, Steuern und Abgaben",gov->opp,663,1578,-0.96,-1.04,-0.88
+"Öffentliche Finanzen, Steuern und Abgaben",opp->gov,663,1288,0.75,0.68,0.83
+"Öffentliche Finanzen, Steuern und Abgaben",gov->opp,663,1578,-0.96,-1.05,-0.89
 Energie,opp->gov,294,408,0.65,0.52,0.77
-Energie,gov->opp,294,534,-0.67,-0.8,-0.54
-"Wissenschaft, Forschung und Technologie",opp->gov,153,213,0.6,0.45,0.78
-"Wissenschaft, Forschung und Technologie",gov->opp,153,275,-0.73,-0.93,-0.55
-Bildung und Erziehung,opp->gov,191,238,0.59,0.41,0.77
-Bildung und Erziehung,gov->opp,191,306,-0.68,-0.83,-0.53
-Soziale Sicherung,opp->gov,261,463,0.59,0.48,0.7
-Soziale Sicherung,gov->opp,261,462,-0.58,-0.73,-0.43
-Wirtschaft,opp->gov,676,977,0.58,0.5,0.66
+Energie,gov->opp,294,534,-0.67,-0.79,-0.53
+"Wissenschaft, Forschung und Technologie",opp->gov,153,213,0.6,0.45,0.77
+"Wissenschaft, Forschung und Technologie",gov->opp,153,275,-0.73,-0.91,-0.52
+Bildung und Erziehung,opp->gov,191,238,0.59,0.43,0.78
+Bildung und Erziehung,gov->opp,191,306,-0.68,-0.82,-0.53
+Soziale Sicherung,opp->gov,261,463,0.59,0.46,0.69
+Soziale Sicherung,gov->opp,261,462,-0.58,-0.73,-0.41
+Wirtschaft,opp->gov,676,977,0.58,0.5,0.67
 Wirtschaft,gov->opp,676,1182,-0.73,-0.81,-0.65
-"Raumordnung, Bau- und Wohnungswesen",opp->gov,187,290,0.55,0.37,0.71
-"Raumordnung, Bau- und Wohnungswesen",gov->opp,187,377,-0.69,-0.84,-0.54
-Innere Sicherheit,opp->gov,227,427,0.54,0.43,0.66
-Innere Sicherheit,gov->opp,227,454,-0.48,-0.61,-0.34
-"Medien, Kommunikation und Informationstechnik",opp->gov,278,401,0.53,0.41,0.66
-"Medien, Kommunikation und Informationstechnik",gov->opp,278,489,-0.46,-0.6,-0.32
-Recht,opp->gov,561,853,0.52,0.43,0.61
-Recht,gov->opp,561,1078,-0.54,-0.66,-0.44
-Staat und Verwaltung,opp->gov,330,540,0.52,0.42,0.63
-Staat und Verwaltung,gov->opp,330,621,-0.51,-0.64,-0.38
+"Raumordnung, Bau- und Wohnungswesen",opp->gov,187,290,0.55,0.38,0.72
+"Raumordnung, Bau- und Wohnungswesen",gov->opp,187,377,-0.69,-0.85,-0.53
+Innere Sicherheit,opp->gov,227,427,0.54,0.42,0.65
+Innere Sicherheit,gov->opp,227,454,-0.48,-0.62,-0.34
+"Medien, Kommunikation und Informationstechnik",opp->gov,278,401,0.53,0.39,0.65
+"Medien, Kommunikation und Informationstechnik",gov->opp,278,489,-0.46,-0.59,-0.32
+Recht,opp->gov,561,853,0.52,0.44,0.61
+Recht,gov->opp,561,1078,-0.54,-0.64,-0.44
+Staat und Verwaltung,opp->gov,330,540,0.52,0.42,0.62
+Staat und Verwaltung,gov->opp,330,621,-0.51,-0.64,-0.37
 Umwelt,opp->gov,316,500,0.52,0.41,0.64
-Umwelt,gov->opp,316,541,-0.6,-0.74,-0.47
-Außenwirtschaft,opp->gov,122,193,0.49,0.35,0.65
-Außenwirtschaft,gov->opp,122,214,-0.59,-0.82,-0.38
-Europapolitik und Europäische Union,opp->gov,315,502,0.48,0.38,0.59
-Europapolitik und Europäische Union,gov->opp,315,615,-0.46,-0.58,-0.34
-Gesundheit,opp->gov,383,733,0.47,0.36,0.59
-Gesundheit,gov->opp,383,774,-0.45,-0.58,-0.32
-Arbeit und Beschäftigung,opp->gov,333,632,0.47,0.37,0.59
-Arbeit und Beschäftigung,gov->opp,333,608,-0.58,-0.69,-0.47
+Umwelt,gov->opp,316,541,-0.6,-0.73,-0.47
+Außenwirtschaft,opp->gov,122,193,0.49,0.35,0.64
+Außenwirtschaft,gov->opp,122,214,-0.59,-0.81,-0.4
+Europapolitik und Europäische Union,opp->gov,315,502,0.48,0.37,0.59
+Europapolitik und Europäische Union,gov->opp,315,615,-0.46,-0.59,-0.35
+Gesundheit,opp->gov,383,733,0.47,0.35,0.58
+Gesundheit,gov->opp,383,774,-0.45,-0.59,-0.31
+Arbeit und Beschäftigung,opp->gov,333,632,0.47,0.36,0.59
+Arbeit und Beschäftigung,gov->opp,333,608,-0.58,-0.69,-0.48
 Migration und Aufenthaltsrecht,opp->gov,232,441,0.41,0.29,0.53
-Migration und Aufenthaltsrecht,gov->opp,232,505,-0.48,-0.6,-0.36
+Migration und Aufenthaltsrecht,gov->opp,232,505,-0.48,-0.6,-0.37
 Verkehr,opp->gov,207,279,0.41,0.26,0.57
-Verkehr,gov->opp,207,374,-0.66,-0.8,-0.51
-"Gesellschaftspolitik, soziale Gruppen",opp->gov,387,602,0.39,0.28,0.5
-"Gesellschaftspolitik, soziale Gruppen",gov->opp,387,709,-0.4,-0.52,-0.28
-Verteidigung,opp->gov,335,523,0.39,0.28,0.49
-Verteidigung,gov->opp,335,659,-0.48,-0.61,-0.35
+Verkehr,gov->opp,207,374,-0.66,-0.81,-0.51
+"Gesellschaftspolitik, soziale Gruppen",opp->gov,387,602,0.39,0.29,0.49
+"Gesellschaftspolitik, soziale Gruppen",gov->opp,387,709,-0.4,-0.51,-0.29
+Verteidigung,opp->gov,335,523,0.39,0.29,0.49
+Verteidigung,gov->opp,335,659,-0.48,-0.61,-0.36
 Außenpolitik und internationale Beziehungen,opp->gov,559,952,0.37,0.29,0.45
 Außenpolitik und internationale Beziehungen,gov->opp,559,1128,-0.45,-0.53,-0.36
-Bundestag,opp->gov,156,259,0.36,0.22,0.51
-Bundestag,gov->opp,156,322,-0.22,-0.38,-0.07
+Bundestag,opp->gov,156,259,0.36,0.22,0.5
+Bundestag,gov->opp,156,322,-0.22,-0.37,-0.07
 Landwirtschaft und Ernährung,opp->gov,154,276,0.35,0.21,0.48
 Landwirtschaft und Ernährung,gov->opp,154,268,-0.36,-0.51,-0.21
 Kultur,opp->gov,102,167,0.33,0.17,0.49
-Kultur,gov->opp,102,176,-0.05,-0.24,0.14
-"Politisches Leben, Parteien",opp->gov,137,281,0.28,0.14,0.41
-"Politisches Leben, Parteien",gov->opp,137,301,-0.27,-0.46,-0.08
+Kultur,gov->opp,102,176,-0.05,-0.25,0.12
+"Politisches Leben, Parteien",opp->gov,137,281,0.28,0.15,0.42
+"Politisches Leben, Parteien",gov->opp,137,301,-0.27,-0.47,-0.11
