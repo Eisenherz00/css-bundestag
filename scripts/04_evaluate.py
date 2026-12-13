@@ -321,7 +321,7 @@ def main():
 
     print("\n== Checks (same measure, other runs)")
     checks = {}
-    for run in ["nb", "speaker", "shuffled", "ministers", "masked"]:
+    for run in ["nb", "speaker", "shuffled", "ministers", "masked", "C0.1", "C10", "mindf5", "mindf20"]:
         if (RES / f"scores_{run}.csv").exists():
             _, d2 = load_run(run, deb)
             checks[run] = rq1(d2).loc["all"]

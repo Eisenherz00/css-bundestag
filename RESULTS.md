@@ -5,13 +5,15 @@ Design, measures and hypotheses: [DESIGN.md](DESIGN.md). All numbers come from t
 
 ## Verdict on each hypothesis
 
-| Hypothesis | Verdict | Key number |
-|---|---|---|
-| **H1** separability above chance within debates | supported | within-debate AUC 0.949 [0.947, 0.952]; shuffled labels 0.506 |
-| **H1b** contested topics > cooperative topics | supported, small | difference 0.036 [0.028, 0.043] AUC; 0.039 after adjusting for speech length |
-| **H2a** side vs **H2b** party | **both partly**: about half follows the side | same MPs move 40–70% of the gap (FDP 2024: 30–40%); transfer AUC on fully switched pairs 0.58–0.69, not ~0.95 (pure side) and not ~0.05 (pure party) |
-| **H3** most of the move within the first two sitting weeks | supported for parties entering government; not for parties leaving | entering: move complete (even overshooting) by weeks 1–2 and largely made before taking office; leaving: share made by weeks 1–2 is 0.19–0.84 and depends on the scoring model |
-| **H4a** rally vs **H4b** conflict | neither; no detectable effect | pooled difference in differences −0.002 [−0.039, 0.031] |
+| Research question | Hypothesis | Verdict | Key number |
+|---|---|---|---|
+| **RQ1** How well can the two sides be told apart within a debate? | **H1** clearly above chance | supported | within-debate AUC 0.949 [0.947, 0.952]; shuffled labels 0.506 |
+| **RQ2** Does a party's language move to its new side? | **H2** the same MPs move towards the new side | supported in part: about half of the gap follows the side, half stays with the party | same MPs move 40–70% of the gap (FDP 2024: 30–40%); transfer AUC on fully switched pairs 0.58–0.69, not ~0.95 (pure side) and not ~0.05 (pure party) |
+| **RQ3** Do external events move the gap? | **H3** rally effect: the gap falls on affected topics | not supported; no detectable effect in either direction | pooled difference in differences −0.002 [−0.039, 0.031] |
+
+Described without a hypothesis: contested topics are slightly more separable than cooperative ones
+(RQ1, difference 0.036 [0.028, 0.043] AUC); parties entering government move fast, before taking
+office, parties leaving move later and less clearly (RQ2, timing).
 
 ## RQ1: How large is the gap, and where?
 
@@ -26,7 +28,7 @@ Design, measures and hypotheses: [DESIGN.md](DESIGN.md). All numbers come from t
   to separate the two.
 - Topics (`rq1_topics.csv`): from 0.98 (Energie) to 0.90 (Politisches Leben, Parteien). The spread
   between topics is larger than with shuffled topic labels (SD 0.017 vs 0.007 at the 95th percentile,
-  p = 0.001). Contested topics are 0.036 above cooperative ones (H1b). The difference is real but
+  p = 0.001). Contested topics are 0.036 above cooperative ones. The difference is real but
   small compared with the overall level; the contested group is dominated by budget and tax debates
   (892 of 1,387 debates).
 
@@ -57,14 +59,14 @@ Design, measures and hypotheses: [DESIGN.md](DESIGN.md). All numbers come from t
   opposition reference is two parties at the edge of the spectrum, so the gap is large, and a move
   of 0.5 is half of a large gap. The share depends on this reference; the direction of the move does not.
 
-## RQ3: How fast?
+### RQ2, timing: how fast?
 
 ![Speed](results/fig_speed.png)
 
 - **Parties entering government** (Greens and FDP 2021, CDU/CSU 2025) make most of their move in the
   weeks between the election and the new government, before they hold office, and reach or overshoot
   their later level in sitting weeks 1–2 (share of the move made by weeks 1–2: 1.25–1.44;
-  `role_speed.csv`). The move starting **before** taking office was not foreseen in H3. Possible
+  `role_speed.csv`). The move starting **before** taking office was not expected. Possible
   reasons are coalition talks, anticipating the new role, or the agenda of those weeks; the data
   cannot tell these apart.
 - **Parties leaving government** move later and less clearly: CDU/CSU 2021 has made 0.19 of its move by
@@ -74,7 +76,7 @@ Design, measures and hypotheses: [DESIGN.md](DESIGN.md). All numbers come from t
   asymmetry between entering and leaving is a pattern across six moves, not a firm estimate for any
   single one.
 
-## RQ4: Do external events move the gap?
+## RQ3: Do external events move the gap?
 
 - All six events were confirmed by public attention (top 10 on German Wikipedia within a week;
   `event_check.csv`).
@@ -104,5 +106,5 @@ more than policy content (DESIGN.md §6, check 1).
 2. Only one change of side without an election (FDP 2024, 19 MPs); the two others come with a new
    parliament and agenda.
 3. The share of the gap depends on the reference parties (see RQ2).
-4. RQ3 rests on few speeches per block; RQ4 has low power per event.
+4. The timing analysis (RQ2) rests on few speeches per block; RQ3 has low power per event.
 5. Word counts cannot separate a change of role from a change of policy view (DESIGN.md §6–§7).

@@ -16,6 +16,8 @@ Runs:
   lopo_<party> logistic regression, one party left out of training
   masked      logistic regression, names and explicit camp words removed from the text first
               (all speaker surnames in the data, party names, government/coalition/opposition words)
+  C0.1, C10   logistic regression with weaker or stronger fit than the main C = 1 (see SETTINGS)
+  mindf5, mindf20  logistic regression with words in at least 5 or 20 speeches instead of 10
 
 Usage: python scripts/03_classify.py [run ...]   (default: all)
 """
@@ -36,6 +38,8 @@ RES = ROOT / "results"
 SEED = 20261207
 K = 5
 MIN_WORDS = 100
+LR_C = 1.0  # inverse regularisation strength of the main logistic regression
+MIN_DF = 10  # a word must occur in at least this many training speeches
 
 # Government periods (start inclusive), as in DESIGN.md §3.
 PERIODS = [("P1 CDU/CSU+SPD", "2017-10-24"), ("P2 SPD+Greens+FDP", "2021-12-08"),
@@ -86,14 +90,14 @@ def load(ministers=False, masked=False):
     return d.reset_index(drop=True)
 
 
-def model(kind):
+def model(kind, c=LR_C, min_df=MIN_DF):
     if kind == "nb":
-        return CountVectorizer(token_pattern=TOKEN, min_df=10, max_df=0.5), MultinomialNB(alpha=1.0)
-    return (TfidfVectorizer(token_pattern=TOKEN, min_df=10, max_df=0.5, sublinear_tf=True),
-            LogisticRegression(C=1.0, max_iter=2000, class_weight="balanced"))
+        return CountVectorizer(token_pattern=TOKEN, min_df=min_df, max_df=0.5), MultinomialNB(alpha=1.0)
+    return (TfidfVectorizer(token_pattern=TOKEN, min_df=min_df, max_df=0.5, sublinear_tf=True),
+            LogisticRegression(C=c, max_iter=2000, class_weight="balanced"))
 
 
-def oof_scores(d, kind="lr", group="debate_id", shuffle=False, leave_out=None):
+def oof_scores(d, kind="lr", group="debate_id", shuffle=False, leave_out=None, c=LR_C, min_df=MIN_DF):
     rng = np.random.default_rng(SEED)
     out = []
     for per, g in d.groupby("period"):
@@ -104,7 +108,7 @@ def oof_scores(d, kind="lr", group="debate_id", shuffle=False, leave_out=None):
         for tr, te in GroupKFold(n_splits=K).split(g, groups=g[group]):
             if leave_out:  # party never seen in training
                 tr = tr[(g.party.iloc[tr] != leave_out).values]
-            vec, clf = model(kind)
+            vec, clf = model(kind, c, min_df)
             X = vec.fit_transform(g.text.iloc[tr])
             clf.fit(X, g.gov.iloc[tr])
             Xt = vec.transform(g.text.iloc[te])
@@ -123,6 +127,10 @@ RUNS = {
     "ministers": dict(kind="lr", ministers=True),
     "masked": dict(kind="lr", masked=True),
 }
+# Classifier settings other than the main one (DESIGN.md §6): separability depends on them.
+SETTINGS = {"C0.1": {"c": 0.1}, "C10": {"c": 10.0}, "mindf5": {"min_df": 5}, "mindf20": {"min_df": 20}}
+for _k, _s in SETTINGS.items():
+    RUNS[_k] = dict(kind="lr", **_s)
 # Leave one party out of training (DESIGN.md §6); evaluated on pairs involving that party.
 LOPO = {"CDUCSU": "CDU/CSU", "SPD": "SPD", "AfD": "AfD", "Greens": "BÜNDNIS 90/DIE GRÜNEN", "FDP": "FDP",
         "Linke": "DIE LINKE"}

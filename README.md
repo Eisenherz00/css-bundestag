@@ -17,13 +17,14 @@ A DIP API key (https://dip.bundestag.de/über-dip/hilfe/api) goes into `.env` as
 python scripts/01_fetch_dip.py --start 2017-10-24 --end 2026-11-30 --snapshot dip_2026-12-07  # raw protocols, data/raw/
 python scripts/02_build_speeches.py   # data/processed/speeches.csv, debates.csv
 python scripts/03_classify.py         # out-of-fold classifier scores, results/scores_*.csv
-python scripts/04_evaluate.py         # within-debate AUC, RQ1 and RQ4 with checks, results/*.csv
+python scripts/04_evaluate.py         # within-debate AUC, RQ1 and RQ3 with checks, results/*.csv
 python scripts/05_words.py            # weights, permutation importance, LIME
 Rscript scripts/06_mob.R              # model-based recursive partitioning (RQ1, supplementary)
 python scripts/07_confirm_events.py   # events confirmed by German Wikipedia top-100 pages (Wikimedia API)
-python scripts/08_role_switch.py      # side or party: changes of side (RQ2, RQ3) and checks, results/role_*.csv
+python scripts/08_role_switch.py      # side or party: changes of side (RQ2 with timing) and checks, results/role_*.csv
 python scripts/08_role_switch.py masked   # the same with names and camp words removed
-python scripts/09_figures.py          # figures: fig_side (RQ2), fig_speed (RQ3), results/fig_*.png and .pdf
+python scripts/08_role_switch.py settings # RQ2 with other classifier settings (C, min_df)
+python scripts/09_figures.py          # figures: fig_side (RQ2), fig_speed (RQ2, timing), results/fig_*.png and .pdf
 ```
 
 `data/` is not in the repository (raw downloads and derived tables); the scripts rebuild it.

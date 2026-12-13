@@ -26,6 +26,8 @@ no_transition    transfer and within_mp with the caretaker weeks between an elec
                  election of the new chancellor left out (models refitted).
 within_mp_length within_mp with scores adjusted for speech length (residual of the score on
                  log number of words, within the scored set).
+settings         (separate mode) transfer on fully switched pairs and within_mp, once for the main
+                 classifier settings and once for each of 03_classify.SETTINGS (other C, other min_df).
 topic_2021       the December 2021 change by Sachgebiet (topics with at least 100 debates in P1-P2),
                  speeches of MPs present on both sides, scored by the P4 model; interval over debates.
 
@@ -33,10 +35,11 @@ BSW (few speeches, only from 2024) is left out. Intervals: bootstrap, 1000 draws
 (transfer, topic_2021) or MPs (within_mp).
 
 Input:  data/processed/speeches.csv (via 03_classify.load), data/processed/debates.csv
-Output: results/role_<table>[_masked].csv, summary printed
+Output: results/role_<table>[_masked].csv, results/role_settings_*.csv, summary printed
 
 Usage: python scripts/08_role_switch.py            (main and checks)
        python scripts/08_role_switch.py masked     (names and camp words removed, as 03_classify masked)
+       python scripts/08_role_switch.py settings   (other classifier settings, RQ2 only)
 """
 import importlib
 import sys
@@ -66,10 +69,10 @@ def prepare(masked=False):
     return d, side
 
 
-def fit(d):
+def fit(d, c=C.LR_C, min_df=C.MIN_DF):
     models = {}
     for p in PERS:
-        vec, clf = C.model("lr")
+        vec, clf = C.model("lr", c, min_df)
         g = d[d.per == p]
         clf.fit(vec.fit_transform(g.text), g.gov)
         models[p] = (vec, clf)
@@ -286,7 +289,26 @@ def show(name, t, tag=""):
     print(f"\n== {name}{tag}\n{t.to_string(index=False)}", flush=True)
 
 
+def settings_check(d, side):
+    """RQ2 (transfer on fully switched pairs, within_mp) for the main and each other classifier setting."""
+    tr, mp = [], []
+    for name, kw in ({"main": {}} | C.SETTINGS).items():
+        print("setting", name, flush=True)
+        _, S = fit(d, **kw)
+        t = transfer(d, S, side)
+        tr.append(t[t.pair == "new-gov vs new-opp"].assign(setting=name))
+        mp.append(within_mp(d, S, side).assign(setting=name))
+    return pd.concat(tr), pd.concat(mp)
+
+
 def main():
+    if "settings" in sys.argv:
+        pd.set_option("display.width", 250, "display.max_rows", 500)
+        d, side = prepare()
+        tr, mp = settings_check(d, side)
+        show("settings_transfer", tr)
+        show("settings_within_mp", mp)
+        return
     masked = "masked" in sys.argv
     tag = "_masked" if masked else ""
     pd.set_option("display.width", 250, "display.max_rows", 500)
