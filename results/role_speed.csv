@@ -1,0 +1,35 @@
+change,party,direction,scored_by,block,n_speeches,level,lo,hi,early_share_of_move
+Dec 2021,BÜNDNIS 90/DIE GRÜNEN,opp->gov,P4,before,124,0.24,0.15,0.33,1.4
+Dec 2021,BÜNDNIS 90/DIE GRÜNEN,opp->gov,P4,caretaker,16,0.7,0.33,1.04,1.4
+Dec 2021,BÜNDNIS 90/DIE GRÜNEN,opp->gov,P4,early,15,1.18,0.82,1.49,1.4
+Dec 2021,BÜNDNIS 90/DIE GRÜNEN,opp->gov,P4,later,46,0.91,0.7,1.07,1.4
+Dec 2021,CDU/CSU,gov->opp,P4,before,230,1.19,1.1,1.27,0.19
+Dec 2021,CDU/CSU,gov->opp,P4,caretaker,42,0.91,0.68,1.11,0.19
+Dec 2021,CDU/CSU,gov->opp,P4,early,39,1.13,0.87,1.42,0.19
+Dec 2021,CDU/CSU,gov->opp,P4,later,138,0.88,0.71,1.02,0.19
+Dec 2021,FDP,opp->gov,P4,before,135,0.49,0.41,0.58,1.25
+Dec 2021,FDP,opp->gov,P4,caretaker,12,1.07,0.81,1.32,1.25
+Dec 2021,FDP,opp->gov,P4,early,20,1.29,0.97,1.63,1.25
+Dec 2021,FDP,opp->gov,P4,later,68,1.13,0.94,1.28,1.25
+Nov 2024,FDP,gov->opp,P1,before,69,0.85,0.66,1.03,1.13
+Nov 2024,FDP,gov->opp,P1,early,15,0.09,-0.27,0.41,1.13
+Nov 2024,FDP,gov->opp,P1,later,63,0.18,-0.02,0.41,1.13
+Nov 2024,FDP,gov->opp,P4,before,69,1.13,0.95,1.3,0.41
+Nov 2024,FDP,gov->opp,P4,early,15,0.89,0.54,1.27,0.41
+Nov 2024,FDP,gov->opp,P4,later,63,0.55,0.36,0.73,0.41
+May 2025,BÜNDNIS 90/DIE GRÜNEN,gov->opp,P1,before,66,0.66,0.51,0.79,0.57
+May 2025,BÜNDNIS 90/DIE GRÜNEN,gov->opp,P1,caretaker,9,0.87,0.62,1.18,0.57
+May 2025,BÜNDNIS 90/DIE GRÜNEN,gov->opp,P1,early,16,0.49,0.14,0.72,0.57
+May 2025,BÜNDNIS 90/DIE GRÜNEN,gov->opp,P1,later,49,0.36,0.24,0.47,0.57
+May 2025,CDU/CSU,opp->gov,P1,before,80,0.85,0.74,0.96,1.44
+May 2025,CDU/CSU,opp->gov,P1,caretaker,5,1.47,1.12,1.84,1.44
+May 2025,CDU/CSU,opp->gov,P1,early,13,1.77,1.21,1.96,1.44
+May 2025,CDU/CSU,opp->gov,P1,later,64,1.49,1.35,1.62,1.44
+May 2025,BÜNDNIS 90/DIE GRÜNEN,gov->opp,P2,before,66,0.99,0.85,1.14,0.84
+May 2025,BÜNDNIS 90/DIE GRÜNEN,gov->opp,P2,caretaker,9,1.15,1.03,1.25,0.84
+May 2025,BÜNDNIS 90/DIE GRÜNEN,gov->opp,P2,early,16,0.73,0.47,0.85,0.84
+May 2025,BÜNDNIS 90/DIE GRÜNEN,gov->opp,P2,later,49,0.68,0.58,0.78,0.84
+May 2025,CDU/CSU,opp->gov,P2,before,80,0.24,0.12,0.36,1.25
+May 2025,CDU/CSU,opp->gov,P2,caretaker,5,0.93,0.41,1.4,1.25
+May 2025,CDU/CSU,opp->gov,P2,early,13,0.99,0.76,1.07,1.25
+May 2025,CDU/CSU,opp->gov,P2,later,64,0.84,0.73,0.95,1.25

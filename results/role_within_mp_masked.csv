@@ -1,0 +1,11 @@
+change,scored_by,group,vs,n_mps,n_ctrl,parties,share_of_gap,lo,hi
+Dec 2021,P3,opp->gov,stayed-opp,92,85,BÜNDNIS 90/DIE GRÜNEN; FDP,0.53,0.46,0.61
+Dec 2021,P3,gov->opp,stayed-gov,129,80,CDU/CSU,-0.61,-0.71,-0.54
+Dec 2021,P4,opp->gov,stayed-opp,92,85,BÜNDNIS 90/DIE GRÜNEN; FDP,0.6,0.55,0.66
+Dec 2021,P4,gov->opp,stayed-gov,129,80,CDU/CSU,-0.67,-0.73,-0.61
+Nov 2024,P1,gov->opp,stayed-gov,19,56,FDP,-0.37,-0.57,-0.17
+Nov 2024,P4,gov->opp,stayed-gov,19,56,FDP,-0.37,-0.54,-0.2
+May 2025,P1,opp->gov,stayed-opp,20,30,CDU/CSU,0.61,0.44,0.76
+May 2025,P1,gov->opp,stayed-gov,17,18,BÜNDNIS 90/DIE GRÜNEN,-0.48,-0.63,-0.32
+May 2025,P2,opp->gov,stayed-opp,20,30,CDU/CSU,0.67,0.48,0.84
+May 2025,P2,gov->opp,stayed-gov,17,18,BÜNDNIS 90/DIE GRÜNEN,-0.5,-0.66,-0.33
