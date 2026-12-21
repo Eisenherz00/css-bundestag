@@ -79,16 +79,17 @@
 <aside>办法：看同一批议员在换边前后的分数。如果位置决定语言，换到政府后他们会变得像执政方；如果党决定，就不会变。2021 到 2025 年一共有五次换边。尺子是这样定的：0 = 一直在野的党的平均水平，1 = 一直执政的党的平均水平。</aside>
 </section>
 
-<section id="example" class="has-source">
+<section id="example">
 <p class="eyebrow">Example · the Greens, December 2021</p>
 <h2>From opposition to government</h2>
-<div style="display:flex;gap:56px;align-items:flex-end;height:520px;margin-top:auto;position:relative;border-bottom:2px solid var(--ink)">
-<div style="position:absolute;left:0;right:0;bottom:calc(520px * 1/1.3);border-top:2px dashed var(--gov)"></div>
-<p style="position:absolute;left:0;bottom:calc(520px * 1/1.3 + 8px);font-size:24px;color:var(--gov);font-weight:600">1 = government level</p>
-<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%"><p class="bignum" style="font-size:64px;position:relative;z-index:1;background:var(--paper);padding:0 12px">0.24</p><div style="width:100%;height:calc(520px * 0.24/1.3);background:var(--opp)"></div></div>
-<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%"><p class="bignum" style="font-size:64px;position:relative;z-index:1;background:var(--paper);padding:0 12px">0.70</p><div style="width:100%;height:calc(520px * 0.70/1.3);background:#9DAFC4"></div></div>
-<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%"><p class="bignum" style="font-size:64px;position:relative;z-index:1;background:var(--paper);padding:0 12px">1.18</p><div style="width:100%;height:calc(520px * 1.18/1.3);background:var(--gov)"></div></div>
-<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%"><p class="bignum" style="font-size:64px;position:relative;z-index:1;background:var(--paper);padding:0 12px">0.91</p><div style="width:100%;height:calc(520px * 0.91/1.3);background:var(--gov)"></div></div>
+<p style="margin-top:20px;font-size:30px">Level of the same Green MPs: <b class="opp">0</b> = how the parties that stayed in opposition talk, <b class="gov">1</b> = how the parties that stayed in government talk (averages, so a group can go past 1).</p>
+<div style="display:flex;gap:56px;align-items:flex-end;height:470px;margin-top:auto;position:relative;border-bottom:2px solid var(--ink)">
+<div style="position:absolute;left:0;right:0;bottom:calc(470px * 1/1.3);border-top:2px dashed var(--gov)"></div>
+<p style="position:absolute;left:0;bottom:calc(470px * 1/1.3 + 8px);font-size:24px;color:var(--gov);font-weight:600">1 = government level</p>
+<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%"><p class="bignum" style="font-size:64px;position:relative;z-index:1;background:var(--paper);padding:0 12px">0.24</p><div style="width:100%;height:calc(470px * 0.24/1.3);background:var(--opp)"></div></div>
+<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%"><p class="bignum" style="font-size:64px;position:relative;z-index:1;background:var(--paper);padding:0 12px">0.70</p><div style="width:100%;height:calc(470px * 0.70/1.3);background:#9DAFC4"></div></div>
+<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%"><p class="bignum" style="font-size:64px;position:relative;z-index:1;background:var(--paper);padding:0 12px">1.18</p><div style="width:100%;height:calc(470px * 1.18/1.3);background:var(--gov)"></div></div>
+<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%"><p class="bignum" style="font-size:64px;position:relative;z-index:1;background:var(--paper);padding:0 12px">0.91</p><div style="width:100%;height:calc(470px * 0.91/1.3);background:var(--gov)"></div></div>
 </div>
 <div style="display:flex;gap:56px;margin-top:20px">
 <p style="flex:1;text-align:center">Before the election<br><span class="small">in opposition</span></p>
@@ -96,11 +97,10 @@
 <p style="flex:1;text-align:center">First weeks<br><span class="small">in government</span></p>
 <p style="flex:1;text-align:center">Weeks 3–5<br><span class="small">in government</span></p>
 </div>
-<p class="source">Same Green MPs on both sides. Scored by the P4 model, which never saw these speeches. 16–124 speeches per bar.</p>
-<aside>一个例子：2021 年绿党从在野进了政府。同一批绿党议员，选举前分数 0.24，接近在野方；组阁谈判期间、还没上任就到了 0.70；上任头两周 1.18，甚至比一直执政的 SPD 还像执政方；之后回落到 0.91。打分用的是 2025 年后的模型（P4），它没见过这些演讲。注意：中间两根柱子只有 15–16 篇演讲，误差大。</aside>
+<aside>一个例子：2021 年绿党从在野进了政府。同一批绿党议员，选举前分数 0.24，接近在野方；组阁谈判期间、还没上任就到了 0.70；上任头两周 1.18，甚至比一直执政的 SPD 还像执政方；之后回落到 0.91。打分用的是 2025 年后的模型（P4），它没见过这些演讲。注意：中间两根柱子只有 15–16 篇演讲，误差大。（原底部小字：Same Green MPs on both sides. Scored by the P4 model, which never saw these speeches. 16–124 speeches per bar.）Level 的定义：同一时期里，一直在野的党（AfD、Linke 等）演讲的平均分算 0，一直执政的党（SPD）的平均分算 1，再看绿党议员落在哪里。0 和 1 是两个平均数，不是上下限，所以一组人可以超过 1。</aside>
 </section>
 
-<section id="plain-greens" class="has-source">
+<section id="plain-greens">
 <p class="eyebrow">In plain words</p>
 <h2>New seat, new language: and it happens fast</h2>
 <p style="margin-top:16px">Same MP, same topic: the federal research budget.</p>
@@ -116,11 +116,10 @@
 <p class="en">“We want to drive many more things that are rightly set down in the coalition agreement.”</p>
 </div>
 </div>
-<p class="source">Anna Christmann (Greens), debates on Einzelplan 30: Plenarprotokoll 19/197 (8 Dec 2020) and 20/41 (2 Jun 2022).</p>
-<aside>大白话：绿党一进政府，说话方式马上就变，而且在正式上任之前就开始变。例子：同一位绿党议员 Anna Christmann，两次都在讲联邦研究预算。2020 年在野时她说“我们终于需要一个新开始”——这是在要求、在催。2022 年执政后她说“我们要推动联合执政协议里写好的事”——这是在讲计划、讲已经商定的事。议题没变，人没变，变的是座位。模型给这两篇演讲的整篇打分也一样：2020 年偏在野（−1.30），2022 年偏执政（+4.06），打分用的是没见过这些演讲的 P4 模型。</aside>
+<aside>大白话：绿党一进政府，说话方式马上就变，而且在正式上任之前就开始变。例子：同一位绿党议员 Anna Christmann，两次都在讲联邦研究预算。2020 年在野时她说“我们终于需要一个新开始”——这是在要求、在催。2022 年执政后她说“我们要推动联合执政协议里写好的事”——这是在讲计划、讲已经商定的事。议题没变，人没变，变的是座位。模型给这两篇演讲的整篇打分也一样：2020 年偏在野（−1.30），2022 年偏执政（+4.06），打分用的是没见过这些演讲的 P4 模型。（原底部小字：Anna Christmann (Greens), debates on Einzelplan 30: Plenarprotokoll 19/197 (8 Dec 2020) and 20/41 (2 Jun 2022).）</aside>
 </section>
 
-<section id="all" class="has-source">
+<section id="all">
 <p class="eyebrow">RQ2 · all five changes of side</p>
 <h2>Every party moves toward its new side, about half the way</h2>
 <div style="display:flex;flex-direction:column;gap:28px;margin-top:auto">
@@ -131,11 +130,10 @@
 <div style="display:flex;align-items:center;gap:32px"><p style="width:560px;color:var(--ink)">Greens → opposition <span class="small" style="color:var(--muted)">2025</span></p><div style="flex:1;height:72px;background:var(--panel);position:relative"><div style="width:44.5%;height:100%;background:var(--opp)"></div><div style="position:absolute;left:50%;top:-8px;bottom:-8px;border-left:2px dashed var(--ink)"></div></div><p style="width:160px;text-align:right;color:var(--ink);font-weight:700">0.43–0.46</p></div>
 </div>
 <p style="margin-top:40px;font-size:36px;color:var(--ink)">Half seat, half party. Weakest: the FDP 2024, the only change without an election.</p>
-<p class="source">Share of the gap the same MPs move (0 = no move, 1 = whole gap); range over two scoring models. Dashed line: half.</p>
-<aside>五次换边全部朝新位置移动，而且移动了大约一半的差距：一半跟着座位走，一半留在党身上。最小的是 2024 年 FDP 退出联合政府——那是唯一一次没有选举的换边。数字是同一批议员前后对比，用两个没见过这些演讲的模型分别打分，给出范围。</aside>
+<aside>五次换边全部朝新位置移动，而且移动了大约一半的差距：一半跟着座位走，一半留在党身上。最小的是 2024 年 FDP 退出联合政府——那是唯一一次没有选举的换边。数字是同一批议员前后对比，用两个没见过这些演讲的模型分别打分，给出范围。（原底部小字：Share of the gap the same MPs move (0 = no move, 1 = whole gap); range over two scoring models. Dashed line: half.）</aside>
 </section>
 
-<section id="plain-all" class="has-source">
+<section id="plain-all">
 <p class="eyebrow">In plain words</p>
 <h2>What they care about stays. How they talk about it changes.</h2>
 <p style="margin-top:16px">Same MP, same topic: the federal transport budget.</p>
@@ -155,11 +153,10 @@
 <p><mark class="p">underlined</mark> stays with the party</p>
 <p><mark class="g">blue</mark> / <mark class="o">orange</mark> follows the seat</p>
 </div>
-<p class="source">Felix Schreiner (CDU/CSU), debates on Einzelplan 12: Plenarprotokoll 19/199 (10 Dec 2020) and 20/49 (6 Sep 2022).</p>
-<aside>大白话：每个党换边后都往新位置的说话方式靠，但只靠过去一半左右，另一半还是自己党的老样子。例子：同一位 CDU/CSU 议员 Felix Schreiner，两次都在讲联邦交通预算。执政时他说“我们只有和汽车厂、和家族经营的供应商一起才能做到”；下台后他说“恰恰是家族企业在承受成本上涨和资金缺口”。他关心的东西没变——家族企业，这是 CDU 的老主题，属于“党”的那一半；但说法从“一起做到”变成了“却在受苦、缺少”，这是“座位”的那一半。模型整篇打分：2020 年偏执政（+4.55），2022 年偏在野（−1.42）。</aside>
+<aside>大白话：每个党换边后都往新位置的说话方式靠，但只靠过去一半左右，另一半还是自己党的老样子。例子：同一位 CDU/CSU 议员 Felix Schreiner，两次都在讲联邦交通预算。执政时他说“我们只有和汽车厂、和家族经营的供应商一起才能做到”；下台后他说“恰恰是家族企业在承受成本上涨和资金缺口”。他关心的东西没变——家族企业，这是 CDU 的老主题，属于“党”的那一半；但说法从“一起做到”变成了“却在受苦、缺少”，这是“座位”的那一半。模型整篇打分：2020 年偏执政（+4.55），2022 年偏在野（−1.42）。（原底部小字：Felix Schreiner (CDU/CSU), debates on Einzelplan 12: Plenarprotokoll 19/199 (10 Dec 2020) and 20/49 (6 Sep 2022).）</aside>
 </section>
 
-<section id="half" class="has-source">
+<section id="half">
 <p class="eyebrow">Summary</p>
 <h2>Half of the divide is conviction, half is the seat</h2>
 <div class="steps" style="margin-top:72px">
@@ -174,11 +171,10 @@
 <p style="position:absolute;left:0;top:104px"><b style="color:var(--ink)">0</b> · language stays: all conviction</p>
 <p style="position:absolute;right:0;top:104px;text-align:right">language flips: all seat · <b style="color:var(--ink)">1</b></p>
 </div>
-<p class="source">Range over the five changes of side, 2021–2025. Office- vs policy-seeking parties: Strøm (1990).</p>
-<aside>总结一下整个推理，分三步。第一，政党同时追求两样东西：一是自己的政策，也就是信念；二是权力，也就是座位。平时这两样绑在一起，分不开。第二，换边把它们拆开了：同一批议员，信念还是原来的，座位换了。第三，我们看到他们的语言移动了大约一半。下面这把尺子：如果语言完全不变，说明全是信念，在 0；如果语言完全翻过来，说明全是座位，在 1。五次换边都落在 0.32 到 0.70 之间。所以：议会里的分歧，一半是信念，一半是座位。</aside>
+<aside>总结一下整个推理，分三步。第一，政党同时追求两样东西：一是自己的政策，也就是信念；二是权力，也就是座位。平时这两样绑在一起，分不开。第二，换边把它们拆开了：同一批议员，信念还是原来的，座位换了。第三，我们看到他们的语言移动了大约一半。下面这把尺子：如果语言完全不变，说明全是信念，在 0；如果语言完全翻过来，说明全是座位，在 1。五次换边都落在 0.32 到 0.70 之间。所以：议会里的分歧，一半是信念，一半是座位。（原底部小字：Range over the five changes of side, 2021–2025. Office- vs policy-seeking parties: Strøm (1990).）</aside>
 </section>
 
-<section id="meaning" class="has-source">
+<section id="meaning">
 <p class="eyebrow">Why it matters</p>
 <h2>Two things follow</h2>
 <div class="cards" style="margin-top:72px">
@@ -186,8 +182,7 @@
 <div class="card"><p class="tag">For research</p><h3>Speeches are half seating chart</h3><p>Before reading a party's position from its speeches, ask whether it is in government.</p></div>
 </div>
 <p style="margin-top:auto;font-size:32px;color:var(--ink)"><b>Open:</b> AfD and Die Linke never changed sides. Is their distance a role or an identity?</p>
-<p class="source">Democracy as parties that can lose: Przeworski (1991).</p>
-<aside>这个结论有两个意义。第一，对民主：在野是一个角色，不是敌人。五个党换边后都能进入新角色，下台的开始批评，上台的开始负责。民主之所以能和平轮替，前提就是大家把对立当成角色——Przeworski 说，民主就是政党会输掉选举的制度。第二，对研究：很多研究用议会演讲去测量政党立场，但演讲有一半是座位决定的。一个党的语言变了，不一定是立场变了，可能只是换了座位。最后留一个开放问题：AfD 和 Linke 从来没换过边，它们和其他党的距离，是角色还是身份？我们的数据回答不了，这也是民主稳定性的关键问题。</aside>
+<aside>这个结论有两个意义。第一，对民主：在野是一个角色，不是敌人。五个党换边后都能进入新角色，下台的开始批评，上台的开始负责。民主之所以能和平轮替，前提就是大家把对立当成角色——Przeworski 说，民主就是政党会输掉选举的制度。第二，对研究：很多研究用议会演讲去测量政党立场，但演讲有一半是座位决定的。一个党的语言变了，不一定是立场变了，可能只是换了座位。最后留一个开放问题：AfD 和 Linke 从来没换过边，它们和其他党的距离，是角色还是身份？我们的数据回答不了，这也是民主稳定性的关键问题。（原底部小字：Democracy as parties that can lose: Przeworski (1991).）</aside>
 </section>
 
 <section id="debate" class="dark">
