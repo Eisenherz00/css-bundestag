@@ -1,9 +1,12 @@
 <section id="model" class="dark">
 <p class="eyebrow">Step 1 · the model works</p>
 <h2>Government and opposition speeches sound different</h2>
-<div style="display:flex;align-items:flex-end;gap:56px;margin-top:56px">
+<div style="display:flex;align-items:center;gap:56px;margin-top:48px">
 <p class="bignum" style="font-size:200px;color:#F6F4EF">95%</p>
-<p style="font-size:36px;color:#E2E8EE;padding-bottom:28px;max-width:1000px">of pairs in the same debate: the model picks out the government speech.</p>
+<div>
+<p style="font-size:34px;color:#E2E8EE;max-width:1100px">of pairs in the same debate: the model picks out the government speech.</p>
+<p class="f" style="margin-top:18px;font-size:34px"><i>s</i> = Σ<sub>word</sub> <i>w</i><sub>word</sub> · tf-idf<sub>word</sub> &nbsp;&nbsp;&nbsp; 95% = share of pairs with <i>s</i><sub>gov</sub> &gt; <i>s</i><sub>opp</sub></p>
+</div>
 </div>
 <div style="margin-top:auto;border-top:2px solid #4A5D72;padding-top:28px">
 <p style="color:#E3A15F;font-weight:700;font-size:32px;margin-bottom:20px">Still 94% after removing the obvious words:</p>
@@ -14,5 +17,5 @@
 </div>
 <p style="margin-top:20px;font-size:28px;color:#C4CFDA">Every word starting with these letters goes, so some ordinary words go too: Demokratie, Gründe, Europäische Union.</p>
 </div>
-<aside>模型：把每篇演讲变成词频，用逻辑回归学哪些词像执政方、哪些像在野方。同一场辩论里随便挑一对，95% 的情况能认出谁是执政方（AUC 0.949）。担心它只是在认“我们政府”“你们反对党”这种一眼就能看出来的词，所以我们把这些词全删掉再跑一遍：所有党名、所有带 regierung、koalition、minister、kanzler、opposition、fraktion 的词（比如 Bundesregierung、Ministerium、Koalitionsvertrag），还有所有发言人的姓。注意是按词头删的，所以一些普通词也被一起删掉了：带 demokrat 的（Demokratie）、grün 开头的（Gründe、Gründung）、union 开头的（Europäische Union）、linke 开头的（linken）。这让检验更严格，不是更松。删完还有 94%（AUC 0.937）。打乱标签只有 51%，说明不是碰巧。后面两页是模型学到的词。</aside>
+<aside>模型：把每篇演讲变成词频，用逻辑回归学哪些词像执政方、哪些像在野方。同一场辩论里随便挑一对，95% 的情况能认出谁是执政方（AUC 0.949）。担心它只是在认“我们政府”“你们反对党”这种一眼就能看出来的词，所以我们把这些词全删掉再跑一遍：所有党名、所有带 regierung、koalition、minister、kanzler、opposition、fraktion 的词（比如 Bundesregierung、Ministerium、Koalitionsvertrag），还有所有发言人的姓。注意是按词头删的，所以一些普通词也被一起删掉了：带 demokrat 的（Demokratie）、grün 开头的（Gründe、Gründung）、union 开头的（Europäische Union）、linke 开头的（linken）。这让检验更严格，不是更松。删完还有 94%（AUC 0.937）。打乱标签只有 51%，说明不是碰巧。后面两页是模型学到的词。公式：每篇演讲先变成 tf-idf 词向量（每个词在这篇里有多突出），模型给每个词学一个权重 w，分数 s = 所有词的权重 × tf-idf 加起来。s 越大越像执政方。95% 就是 AUC：同一场辩论里随便取一篇执政方、一篇在野方，执政那篇分数更高的比例。</aside>
 </section>
