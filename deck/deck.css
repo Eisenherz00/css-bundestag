@@ -1,0 +1,157 @@
+:root {
+  --ink: #1B2A3A;
+  --paper: #F6F4EF;
+  --panel: #ECE8DF;
+  --body: #46525F;
+  --muted: #5B6878;
+  --gov: #2C63A8;
+  --opp: #C8701E;
+  --opp-text: #9E5614;
+}
+
+section {
+  padding: 128px;
+  box-sizing: border-box;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Public Sans', Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+}
+
+section h1, section h2, section h3 {
+  font-family: 'EB Garamond', Georgia, serif;
+  font-weight: 600;
+  margin: 0;
+  color: var(--ink);
+}
+
+section h1 { font-size: 120px; line-height: 1.05; }
+section h2 { font-size: 64px; line-height: 1.1; }
+section h3 { font-size: 40px; line-height: 1.15; }
+section p { margin: 0; font-size: 30px; line-height: 1.4; color: var(--body); }
+section li { font-size: 30px; line-height: 1.4; color: var(--body); }
+
+section .eyebrow {
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 20px;
+}
+
+section .small { font-size: 24px; line-height: 1.4; }
+section .source {
+  position: absolute;
+  left: 128px;
+  bottom: 64px;
+  width: 1664px;
+  font-size: 24px;
+  color: var(--muted);
+}
+section.has-source { padding: 128px 128px 160px; }
+
+/* dark slides */
+section.dark { background: var(--ink); color: var(--paper); }
+section.dark h1, section.dark h2, section.dark h3 { color: var(--paper); }
+section.dark p, section.dark li { color: #C4CFDA; }
+section.dark .eyebrow { color: #E3A15F; }
+
+/* cover */
+section.cover { justify-content: flex-end; }
+section.cover .lead { font-size: 40px; color: #E2E8EE; max-width: 1300px; margin-top: 32px; }
+section.cover .meta { margin-top: 64px; font-size: 24px; color: #A9B7C5; }
+
+/* cards */
+.cards { display: flex; gap: 32px; }
+.card {
+  flex: 1;
+  background: var(--panel);
+  border-radius: 12px;
+  padding: 40px;
+  box-sizing: border-box;
+}
+.card h3 { margin-bottom: 16px; }
+.card .tag {
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  color: var(--muted);
+}
+.card.focus { background: var(--ink); }
+.card.focus h3 { color: var(--paper); }
+.card.focus p { color: #C4CFDA; }
+.card.focus .tag { color: #E3A15F; }
+
+/* colour words */
+.gov { color: var(--gov); font-weight: 700; }
+.opp { color: var(--opp-text); font-weight: 700; }
+
+/* tables */
+table.grid { border-collapse: collapse; width: 100%; }
+table.grid th {
+  text-align: left;
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 0 24px 16px 0;
+  border-bottom: 2px solid var(--ink);
+}
+table.grid td {
+  font-size: 28px;
+  color: var(--ink);
+  padding: 18px 24px 18px 0;
+  border-bottom: 1px solid #CFC9BC;
+  vertical-align: top;
+}
+table.grid tr.hl td { background: #E3EAF3; }
+table.grid td.first { padding-left: 16px; }
+table.grid th.first { padding-left: 16px; }
+
+/* big numbers */
+.bignum {
+  font-family: 'EB Garamond', Georgia, serif;
+  font-weight: 600;
+  font-size: 120px;
+  line-height: 1;
+  color: var(--ink);
+}
+
+/* quote pairs */
+.quote { flex: 1; display: flex; flex-direction: column; gap: 20px; }
+.quote .when { font-size: 24px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.quote .de { font-family: 'EB Garamond', Georgia, serif; font-size: 44px; line-height: 1.25; color: var(--ink); }
+.quote .en { font-size: 24px; color: var(--muted); }
+.quote.was-opp { border-top: 6px solid var(--opp); padding-top: 28px; }
+.quote.was-gov { border-top: 6px solid var(--gov); padding-top: 28px; }
+mark.g { background: #DCE6F2; color: var(--gov); font-weight: 600; padding: 0 4px; }
+mark.o { background: #F4E2CF; color: var(--opp-text); font-weight: 600; padding: 0 4px; }
+mark.p { background: none; color: var(--ink); font-weight: 600; text-decoration: underline; text-decoration-thickness: 4px; text-underline-offset: 8px; text-decoration-color: #8C96A3; }
+
+/* numbered steps */
+.steps { display: flex; gap: 48px; }
+.step { flex: 1; border-top: 2px solid var(--ink); padding-top: 24px; }
+.step .n { font-family: 'EB Garamond', Georgia, serif; font-size: 64px; font-weight: 600; line-height: 1; color: var(--muted); margin-bottom: 16px; }
+.step h3 { font-size: 40px; margin-bottom: 12px; }
+.step p { font-size: 26px; }
+
+/* word tables */
+table.words td.theme { width: 400px; font-weight: 700; font-size: 28px; }
+table.words td { padding: 12px 24px 12px 0; line-height: 1.45; font-size: 30px; }
+table.words .w { display: inline-block; margin-right: 30px; font-weight: 600; }
+table.words .w i { font-style: normal; font-weight: 400; font-size: 22px; color: var(--muted); margin-left: 6px; }
+table.words.g .w { color: var(--gov); }
+table.words.o .w { color: var(--opp-text); }
+
+/* error cards */
+.errgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 48px; }
+.errgrid .card { padding: 36px 40px; }
+.errgrid .de { font-family: 'EB Garamond', Georgia, serif; font-size: 38px; line-height: 1.2; color: var(--ink); margin-bottom: 14px; }
+.errgrid p { font-size: 26px; }
+.errgrid .tag.gov { color: var(--gov); }
+.errgrid .tag.opp { color: var(--opp-text); }

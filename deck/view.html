@@ -1,0 +1,202 @@
+<!doctype html><meta charset="utf-8"><title>Changing sides in the Bundestag</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400..800&family=Public+Sans:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="deck.css">
+<style>body{margin:0;background:#888}section{width:1920px;height:1080px;position:relative;margin:0 auto 24px;overflow:hidden;zoom:.6}aside{display:none}</style>
+<section id="cover" class="dark cover">
+<h1>Changing sides in the Bundestag</h1>
+<p class="lead">When a party moves between government and opposition, does its language move too?</p>
+<p class="meta">Bundestag speeches 2017–2026</p>
+<aside>一句话问题：议员说话像“执政方”还是像“在野方”，是由他坐的位置决定，还是由他的党决定？今天先说模型已经能分开两边，然后重点讲 RQ2：党换边以后，同一批议员的语言有没有跟着变。</aside>
+</section>
+
+<section id="model" class="dark">
+<p class="eyebrow">Step 1 · the model works</p>
+<h2>Government and opposition speeches sound different</h2>
+<div style="display:flex;align-items:flex-end;gap:56px;margin-top:56px">
+<p class="bignum" style="font-size:200px;color:#F6F4EF">95%</p>
+<p style="font-size:36px;color:#E2E8EE;padding-bottom:28px;max-width:1000px">of pairs in the same debate: the model picks out the government speech.</p>
+</div>
+<div style="margin-top:auto;border-top:2px solid #4A5D72;padding-top:28px">
+<p style="color:#E3A15F;font-weight:700;font-size:32px;margin-bottom:20px">Still 94% after removing the obvious words:</p>
+<div style="display:flex;gap:48px">
+<p style="flex:1"><b style="color:#F6F4EF">Party names</b><br>SPD, CDU, CSU, Union…, AfD, FDP, Grün…, Bündnis…, Linke…, BSW, Wagenknecht, Freie…, Alternative…, …demokrat…</p>
+<p style="flex:1"><b style="color:#F6F4EF">Camp words</b><br>…regierung…, …koalition…, Ampel…, GroKo, …minister…, …kanzler…, Staatssekretär…, Opposition…, …fraktion…</p>
+<p style="flex:0.6"><b style="color:#F6F4EF">People</b><br>every speaker's surname (Merkel, Scholz, …)</p>
+</div>
+<p style="margin-top:20px;font-size:28px;color:#C4CFDA">Every word starting with these letters goes, so some ordinary words go too: Demokratie, Gründe, Europäische Union.</p>
+</div>
+<aside>模型：把每篇演讲变成词频，用逻辑回归学哪些词像执政方、哪些像在野方。同一场辩论里随便挑一对，95% 的情况能认出谁是执政方（AUC 0.949）。担心它只是在认“我们政府”“你们反对党”这种一眼就能看出来的词，所以我们把这些词全删掉再跑一遍：所有党名、所有带 regierung、koalition、minister、kanzler、opposition、fraktion 的词（比如 Bundesregierung、Ministerium、Koalitionsvertrag），还有所有发言人的姓。注意是按词头删的，所以一些普通词也被一起删掉了：带 demokrat 的（Demokratie）、grün 开头的（Gründe、Gründung）、union 开头的（Europäische Union）、linke 开头的（linken）。这让检验更严格，不是更松。删完还有 94%（AUC 0.937）。打乱标签只有 51%，说明不是碰巧。后面两页是模型学到的词。</aside>
+</section>
+
+<section id="gov-words">
+<p class="eyebrow">Step 1 · what the model learned</p>
+<h2>Words of the <span class="gov">government</span> side</h2>
+<table class="grid words g" style="margin-top:40px">
+<tr><td class="theme first">We did it together</td><td><span class="w">gemeinsam<i>together</i></span><span class="w">vereinbart<i>agreed</i></span><span class="w">Koalitionsvertrag<i>coalition deal</i></span><span class="w">beschlossen<i>decided</i></span><span class="w">auf den Weg gebracht<i>set in motion</i></span><span class="w">Schritt<i>step</i></span><span class="w">bereits<i>already</i></span></td></tr>
+<tr><td class="theme first">It is good and important</td><td><span class="w">wichtig<i>important</i></span><span class="w">gut<i>good</i></span><span class="w">stärken<i>strengthen</i></span><span class="w">investieren<i>invest</i></span><span class="w">schaffen<i>create</i></span><span class="w">Maßnahmen<i>measures</i></span><span class="w">dafür sorgen<i>make sure</i></span><span class="w">Herausforderungen<i>challenges</i></span></td></tr>
+<tr><td class="theme first">I, personally, gladly</td><td><span class="w">ich bin<i>I am</i></span><span class="w">mich / mir<i>me</i></span><span class="w">freue<i>glad</i></span><span class="w">froh<i>happy</i></span><span class="w">dankbar<i>grateful</i></span><span class="w">glaube<i>believe</i></span><span class="w">finde<i>think</i></span><span class="w">möchte<i>would like</i></span></td></tr>
+<tr><td class="theme first">Here is why</td><td><span class="w">deswegen<i>that is why</i></span><span class="w">darum<i>therefore</i></span><span class="w">genau<i>exactly</i></span><span class="w">klar<i>clear</i></span><span class="w">deutlich<i>clearly</i></span></td></tr>
+<tr><td class="theme first">Who we talk to</td><td><span class="w">Bürgerinnen (und Bürger)<i>citizens, women named too</i></span><span class="w">unsere<i>our</i></span></td></tr>
+</table>
+<aside>这是模型学到的“执政方”的词。注意这些词在三个时期都偏执政：2017–21 是 CDU+SPD 执政，2021–24 是 SPD+绿党+FDP，2025 以后又是 CDU+SPD。执政的党换了，这些词还是属于执政方，所以它们是“座位”的词，不是某个党的词。大白话：执政方在讲“我们一起商定了、已经推动了、这很重要、我很高兴”。也就是在为已经做的事负责、做解释。选词方法：每个时期用全部数据拟合一次模型，取权重最大的词，只保留在 2017–21、2021–24、2025 以后三个时期都偏同一方的词；党名和人名去掉了。</aside>
+</section>
+
+<section id="opp-words">
+<p class="eyebrow">Step 1 · what the model learned</p>
+<h2>Words of the <span class="opp">opposition</span> side</h2>
+<table class="grid words o" style="margin-top:40px">
+<tr><td class="theme first">Pointing at them</td><td><span class="w">Bundesregierung<i>federal government</i></span><span class="w">Regierung<i>government</i></span><span class="w">Minister(in)<i>minister</i></span><span class="w">Gesetzentwurf<i>bill</i></span><span class="w">Politik<i>policy</i></span></td></tr>
+<tr><td class="theme first">Missing and late</td><td><span class="w">endlich<i>at last</i></span><span class="w">fehlt<i>is missing</i></span><span class="w">nichts<i>nothing</i></span><span class="w">wenig<i>little</i></span><span class="w">kaum<i>hardly</i></span><span class="w">leider<i>sadly</i></span><span class="w">dringend<i>urgently</i></span></td></tr>
+<tr><td class="theme first">What should be</td><td><span class="w">wäre<i>would be</i></span><span class="w">soll / sollte<i>should</i></span><span class="w">statt(dessen)<i>instead</i></span><span class="w">braucht<i>needs</i></span><span class="w">fordern<i>demand</i></span></td></tr>
+<tr><td class="theme first">Promises not kept</td><td><span class="w">versprochen<i>promised</i></span><span class="w">angekündigt<i>announced</i></span><span class="w">Ankündigungen<i>announcements</i></span><span class="w">inzwischen<i>by now</i></span></td></tr>
+<tr><td class="theme first">Doubt</td><td><span class="w">doch<i>but surely</i></span><span class="w">warum<i>why</i></span><span class="w">wirklich<i>really</i></span><span class="w">eigentlich<i>actually</i></span><span class="w">überhaupt<i>at all</i></span><span class="w">völlig<i>completely</i></span></td></tr>
+<tr><td class="theme first">The vote</td><td><span class="w">zustimmen<i>vote for</i></span><span class="w">abgelehnt<i>rejected</i></span><span class="w">begrüßen<i>welcome (…but)</i></span></td></tr>
+<tr><td class="theme first">Who we talk to</td><td><span class="w">Bürger<i>citizens</i></span><span class="w">Steuerzahler<i>taxpayers</i></span></td></tr>
+</table>
+<aside>这是“在野方”的词，同样三个时期都偏在野。大白话：在野方在说“政府、部长，终于该……却缺少……本应该……你们承诺过、宣布过……到底为什么”。表决相关的词也偏在野：“我们不能同意”“被否决了”，还有“我们欢迎……但是”。有个小细节：执政方说“Bürgerinnen und Bürger”（男女公民都点到），在野方多说“Bürger”和“Steuerzahler”（纳税人）。两张表合起来：执政是在“汇报和负责”，在野是在“追问和要求”。选词方法同上一页，方向是在野。</aside>
+</section>
+
+<section id="errors">
+<p class="eyebrow">Step 1 · the 5% the model gets wrong</p>
+<h2>When the seat is not what the speech is about</h2>
+<div class="errgrid">
+<div class="card"><p class="tag gov">Government attacks the AfD</p><p class="de">„Die AfD beschwert sich über Hass.“</p><p>SPD, in government, 2020. It sounds like opposition. Government speeches that name the AfD 3+ times: <b>10%</b> wrong, others <b>4%</b>.</p></div>
+<div class="card"><p class="tag opp">Opposition backs the government</p><p class="de">„… wie wichtig dieser Einsatz auch weiterhin … ist“</p><p>Greens, in opposition, 2026, on the Kosovo mission. Parties that govern at other times: <b>7–9%</b> wrong. AfD and Die Linke: <b>2–5%</b>.</p></div>
+<div class="card"><p class="tag opp">No camps at all</p><p class="de">„… eine sehr versöhnliche Stimmung bei uns im Parlament“</p><p>FDP, in opposition, 2018, on a motion that several groups wrote together.</p></div>
+<div class="card"><p class="tag opp">The label is one day off</p><p class="de">„Wir haben bereits … angekündigt …“</p><p>FDP, 7 Dec 2021, counted as opposition. It joined the government the next day.</p></div>
+</div>
+<aside>模型同一场辩论里认错大约 5%。我把错得最厉害的演讲找出来读了一遍，错误不是随机的，主要有四种。第一，执政党骂 AfD：比如 SPD 的 Bartke 说“AfD 居然抱怨仇恨”。执政方在攻击别人，听起来就像在野。点名 AfD 三次以上的执政演讲，错误率约 10%，其他只有 4%。第二，温和在野党支持政府：比如绿党议员支持科索沃派兵，说“这次任务依然很重要”。绿党、FDP、CDU 这些也会执政的党在野时，错误率 7–9%；AfD 和左翼党只有 2–5%。第三，根本没有阵营：几个党一起写的动议，大家都在感谢合作。第四，标签本身差一天：2021 年 12 月 7 日 FDP 还算在野，第二天就进了政府，她已经在用执政的口气。结论：这 5% 恰好是“座位不是演讲主题”的时候，反过来说明模型抓到的确实是座位。“认错”的定义：同一场辩论里，一篇演讲和对方阵营的演讲比，被排到了错的一边。四个例子出自 Plenarprotokoll 19/171、21/77、19/43、20/4。</aside>
+</section>
+
+<section id="idea">
+<p class="eyebrow">RQ2</p>
+<h2>Seat and party are mixed. Changes of side pull them apart.</h2>
+<div class="cards" style="margin-top:auto">
+<div class="card"><p class="tag">If the seat matters</p><h3>Same MPs, new side → <span class="gov">language moves</span></h3></div>
+<div class="card"><p class="tag">If the party matters</p><h3>Same MPs, new side → <span class="opp">language stays</span></h3></div>
+</div>
+<p style="margin-top:48px">Five changes of side, 2021–2025. Scale: <b>0</b> = parties that stayed in opposition, <b>1</b> = parties that stayed in government.</p>
+<aside>办法：看同一批议员在换边前后的分数。如果位置决定语言，换到政府后他们会变得像执政方；如果党决定，就不会变。2021 到 2025 年一共有五次换边。尺子是这样定的：0 = 一直在野的党的平均水平，1 = 一直执政的党的平均水平。</aside>
+</section>
+
+<section id="example" class="has-source">
+<p class="eyebrow">Example · the Greens, December 2021</p>
+<h2>From opposition to government</h2>
+<div style="display:flex;gap:56px;align-items:flex-end;height:520px;margin-top:auto;position:relative;border-bottom:2px solid var(--ink)">
+<div style="position:absolute;left:0;right:0;bottom:calc(520px * 1/1.3);border-top:2px dashed var(--gov)"></div>
+<p style="position:absolute;left:0;bottom:calc(520px * 1/1.3 + 8px);font-size:24px;color:var(--gov);font-weight:600">1 = government level</p>
+<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%"><p class="bignum" style="font-size:64px;position:relative;z-index:1;background:var(--paper);padding:0 12px">0.24</p><div style="width:100%;height:calc(520px * 0.24/1.3);background:var(--opp)"></div></div>
+<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%"><p class="bignum" style="font-size:64px;position:relative;z-index:1;background:var(--paper);padding:0 12px">0.70</p><div style="width:100%;height:calc(520px * 0.70/1.3);background:#9DAFC4"></div></div>
+<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%"><p class="bignum" style="font-size:64px;position:relative;z-index:1;background:var(--paper);padding:0 12px">1.18</p><div style="width:100%;height:calc(520px * 1.18/1.3);background:var(--gov)"></div></div>
+<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%"><p class="bignum" style="font-size:64px;position:relative;z-index:1;background:var(--paper);padding:0 12px">0.91</p><div style="width:100%;height:calc(520px * 0.91/1.3);background:var(--gov)"></div></div>
+</div>
+<div style="display:flex;gap:56px;margin-top:20px">
+<p style="flex:1;text-align:center">Before the election<br><span class="small">in opposition</span></p>
+<p style="flex:1;text-align:center">Coalition talks<br><span class="small">not yet in office</span></p>
+<p style="flex:1;text-align:center">First weeks<br><span class="small">in government</span></p>
+<p style="flex:1;text-align:center">Weeks 3–5<br><span class="small">in government</span></p>
+</div>
+<p class="source">Same Green MPs on both sides. Scored by the P4 model, which never saw these speeches. 16–124 speeches per bar.</p>
+<aside>一个例子：2021 年绿党从在野进了政府。同一批绿党议员，选举前分数 0.24，接近在野方；组阁谈判期间、还没上任就到了 0.70；上任头两周 1.18，甚至比一直执政的 SPD 还像执政方；之后回落到 0.91。打分用的是 2025 年后的模型（P4），它没见过这些演讲。注意：中间两根柱子只有 15–16 篇演讲，误差大。</aside>
+</section>
+
+<section id="plain-greens" class="has-source">
+<p class="eyebrow">In plain words</p>
+<h2>New seat, new language: and it happens fast</h2>
+<p style="margin-top:16px">Same MP, same topic: the federal research budget.</p>
+<div style="display:flex;gap:80px;margin:auto 0">
+<div class="quote was-opp">
+<p class="when" style="color:var(--opp-text)">2020 · in opposition</p>
+<p class="de">„Wir <mark class="o">brauchen endlich</mark> einen Aufbruch für eine gründungsfreundliche Wissenschaft.“</p>
+<p class="en">“We finally need a fresh start for a science system that welcomes start-ups.”</p>
+</div>
+<div class="quote was-gov">
+<p class="when" style="color:var(--gov)">2022 · in government</p>
+<p class="de">„<mark class="g">Wir wollen</mark> … noch viele Dinge antreiben, die im <mark class="g">Koalitionsvertrag</mark> ganz richtig festgehalten sind.“</p>
+<p class="en">“We want to drive many more things that are rightly set down in the coalition agreement.”</p>
+</div>
+</div>
+<p class="source">Anna Christmann (Greens), debates on Einzelplan 30: Plenarprotokoll 19/197 (8 Dec 2020) and 20/41 (2 Jun 2022).</p>
+<aside>大白话：绿党一进政府，说话方式马上就变，而且在正式上任之前就开始变。例子：同一位绿党议员 Anna Christmann，两次都在讲联邦研究预算。2020 年在野时她说“我们终于需要一个新开始”——这是在要求、在催。2022 年执政后她说“我们要推动联合执政协议里写好的事”——这是在讲计划、讲已经商定的事。议题没变，人没变，变的是座位。模型给这两篇演讲的整篇打分也一样：2020 年偏在野（−1.30），2022 年偏执政（+4.06），打分用的是没见过这些演讲的 P4 模型。</aside>
+</section>
+
+<section id="all" class="has-source">
+<p class="eyebrow">RQ2 · all five changes of side</p>
+<h2>Every party moves toward its new side, about half the way</h2>
+<div style="display:flex;flex-direction:column;gap:28px;margin-top:auto">
+<div style="display:flex;align-items:center;gap:32px"><p style="width:560px;color:var(--ink)">Greens + FDP → government <span class="small" style="color:var(--muted)">2021</span></p><div style="flex:1;height:72px;background:var(--panel);position:relative"><div style="width:57.5%;height:100%;background:var(--gov)"></div><div style="position:absolute;left:50%;top:-8px;bottom:-8px;border-left:2px dashed var(--ink)"></div></div><p style="width:160px;text-align:right;color:var(--ink);font-weight:700">0.57–0.58</p></div>
+<div style="display:flex;align-items:center;gap:32px"><p style="width:560px;color:var(--ink)">CDU/CSU → opposition <span class="small" style="color:var(--muted)">2021</span></p><div style="flex:1;height:72px;background:var(--panel);position:relative"><div style="width:66.5%;height:100%;background:var(--opp)"></div><div style="position:absolute;left:50%;top:-8px;bottom:-8px;border-left:2px dashed var(--ink)"></div></div><p style="width:160px;text-align:right;color:var(--ink);font-weight:700">0.63–0.70</p></div>
+<div style="display:flex;align-items:center;gap:32px"><p style="width:560px;color:var(--ink)">FDP → opposition <span class="small" style="color:var(--muted)">2024</span></p><div style="flex:1;height:72px;background:var(--panel);position:relative"><div style="width:35.5%;height:100%;background:var(--opp)"></div><div style="position:absolute;left:50%;top:-8px;bottom:-8px;border-left:2px dashed var(--ink)"></div></div><p style="width:160px;text-align:right;color:var(--ink);font-weight:700">0.32–0.39</p></div>
+<div style="display:flex;align-items:center;gap:32px"><p style="width:560px;color:var(--ink)">CDU/CSU → government <span class="small" style="color:var(--muted)">2025</span></p><div style="flex:1;height:72px;background:var(--panel);position:relative"><div style="width:61.5%;height:100%;background:var(--gov)"></div><div style="position:absolute;left:50%;top:-8px;bottom:-8px;border-left:2px dashed var(--ink)"></div></div><p style="width:160px;text-align:right;color:var(--ink);font-weight:700">0.58–0.65</p></div>
+<div style="display:flex;align-items:center;gap:32px"><p style="width:560px;color:var(--ink)">Greens → opposition <span class="small" style="color:var(--muted)">2025</span></p><div style="flex:1;height:72px;background:var(--panel);position:relative"><div style="width:44.5%;height:100%;background:var(--opp)"></div><div style="position:absolute;left:50%;top:-8px;bottom:-8px;border-left:2px dashed var(--ink)"></div></div><p style="width:160px;text-align:right;color:var(--ink);font-weight:700">0.43–0.46</p></div>
+</div>
+<p style="margin-top:40px;font-size:36px;color:var(--ink)">Half seat, half party. Weakest: the FDP 2024, the only change without an election.</p>
+<p class="source">Share of the gap the same MPs move (0 = no move, 1 = whole gap); range over two scoring models. Dashed line: half.</p>
+<aside>五次换边全部朝新位置移动，而且移动了大约一半的差距：一半跟着座位走，一半留在党身上。最小的是 2024 年 FDP 退出联合政府——那是唯一一次没有选举的换边。数字是同一批议员前后对比，用两个没见过这些演讲的模型分别打分，给出范围。</aside>
+</section>
+
+<section id="plain-all" class="has-source">
+<p class="eyebrow">In plain words</p>
+<h2>What they care about stays. How they talk about it changes.</h2>
+<p style="margin-top:16px">Same MP, same topic: the federal transport budget.</p>
+<div style="display:flex;gap:80px;margin:auto 0">
+<div class="quote was-gov">
+<p class="when" style="color:var(--gov)">2020 · in government</p>
+<p class="de">„Aber das können wir nur <mark class="g">gemeinsam</mark> mit den Autobauern, mit den <mark class="p">familiengeführten</mark> Zulieferbetrieben <mark class="g">schaffen</mark>.“</p>
+<p class="en">“But we can only do this together with the carmakers and the family-run suppliers.”</p>
+</div>
+<div class="quote was-opp">
+<p class="when" style="color:var(--opp-text)">2022 · in opposition</p>
+<p class="de">„Es sind <mark class="o">doch</mark> vor allem die <mark class="p">familiengeführten</mark> Unternehmen, die massiv unter den steigenden Kosten und der <mark class="o">fehlenden</mark> Refinanzierung leiden.“</p>
+<p class="en">“It is the family-run firms above all that suffer badly from rising costs and missing refinancing.”</p>
+</div>
+</div>
+<div style="display:flex;gap:48px;margin-bottom:24px">
+<p><mark class="p">underlined</mark> stays with the party</p>
+<p><mark class="g">blue</mark> / <mark class="o">orange</mark> follows the seat</p>
+</div>
+<p class="source">Felix Schreiner (CDU/CSU), debates on Einzelplan 12: Plenarprotokoll 19/199 (10 Dec 2020) and 20/49 (6 Sep 2022).</p>
+<aside>大白话：每个党换边后都往新位置的说话方式靠，但只靠过去一半左右，另一半还是自己党的老样子。例子：同一位 CDU/CSU 议员 Felix Schreiner，两次都在讲联邦交通预算。执政时他说“我们只有和汽车厂、和家族经营的供应商一起才能做到”；下台后他说“恰恰是家族企业在承受成本上涨和资金缺口”。他关心的东西没变——家族企业，这是 CDU 的老主题，属于“党”的那一半；但说法从“一起做到”变成了“却在受苦、缺少”，这是“座位”的那一半。模型整篇打分：2020 年偏执政（+4.55），2022 年偏在野（−1.42）。</aside>
+</section>
+
+<section id="half" class="has-source">
+<p class="eyebrow">Summary</p>
+<h2>Half of the divide is conviction, half is the seat</h2>
+<div class="steps" style="margin-top:72px">
+<div class="step"><p class="n">1</p><h3>Parties want two things</h3><p>Their policies (conviction) and power (the seat).</p></div>
+<div class="step"><p class="n">2</p><h3>A change of side splits them</h3><p>The same MPs keep their convictions but get a new seat.</p></div>
+<div class="step"><p class="n">3</p><h3>They move about half way</h3><p>So about half of how they speak belongs to the seat.</p></div>
+</div>
+<div style="margin-top:auto;position:relative;height:150px">
+<div style="position:absolute;left:0;right:0;top:56px;height:16px;background:var(--panel)"></div>
+<div style="position:absolute;left:32%;width:38%;top:40px;height:48px;background:var(--ink)"></div>
+<p style="position:absolute;left:32%;width:38%;top:0;text-align:center;font-weight:700;color:var(--ink)">what we find: 0.32–0.70</p>
+<p style="position:absolute;left:0;top:104px"><b style="color:var(--ink)">0</b> · language stays: all conviction</p>
+<p style="position:absolute;right:0;top:104px;text-align:right">language flips: all seat · <b style="color:var(--ink)">1</b></p>
+</div>
+<p class="source">Range over the five changes of side, 2021–2025. Office- vs policy-seeking parties: Strøm (1990).</p>
+<aside>总结一下整个推理，分三步。第一，政党同时追求两样东西：一是自己的政策，也就是信念；二是权力，也就是座位。平时这两样绑在一起，分不开。第二，换边把它们拆开了：同一批议员，信念还是原来的，座位换了。第三，我们看到他们的语言移动了大约一半。下面这把尺子：如果语言完全不变，说明全是信念，在 0；如果语言完全翻过来，说明全是座位，在 1。五次换边都落在 0.32 到 0.70 之间。所以：议会里的分歧，一半是信念，一半是座位。</aside>
+</section>
+
+<section id="meaning" class="has-source">
+<p class="eyebrow">Why it matters</p>
+<h2>Two things follow</h2>
+<div class="cards" style="margin-top:72px">
+<div class="card"><p class="tag">For democracy</p><h3>Opposition is a role, not an enemy</h3><p>Parties step into the other role when they change sides. That is what lets power change hands peacefully.</p></div>
+<div class="card"><p class="tag">For research</p><h3>Speeches are half seating chart</h3><p>Before reading a party's position from its speeches, ask whether it is in government.</p></div>
+</div>
+<p style="margin-top:auto;font-size:32px;color:var(--ink)"><b>Open:</b> AfD and Die Linke never changed sides. Is their distance a role or an identity?</p>
+<p class="source">Democracy as parties that can lose: Przeworski (1991).</p>
+<aside>这个结论有两个意义。第一，对民主：在野是一个角色，不是敌人。五个党换边后都能进入新角色，下台的开始批评，上台的开始负责。民主之所以能和平轮替，前提就是大家把对立当成角色——Przeworski 说，民主就是政党会输掉选举的制度。第二，对研究：很多研究用议会演讲去测量政党立场，但演讲有一半是座位决定的。一个党的语言变了，不一定是立场变了，可能只是换了座位。最后留一个开放问题：AfD 和 Linke 从来没换过边，它们和其他党的距离，是角色还是身份？我们的数据回答不了，这也是民主稳定性的关键问题。</aside>
+</section>
+
+<section id="debate" class="dark">
+<p class="eyebrow">In one sentence</p>
+<h2 style="font-size:76px;max-width:1550px">Bundestag debates are half a division of two jobs, half a real contest of convictions.</h2>
+<div style="display:flex;gap:64px;margin-top:auto">
+<div style="flex:1;border-top:2px solid #4A5D72;padding-top:24px"><p style="color:#E3A15F;font-weight:700;margin-bottom:12px">Like a debating contest</p><p>Your side is drawn for you, and you defend it whether or not you agree.</p></div>
+<div style="flex:1;border-top:2px solid #4A5D72;padding-top:24px"><p style="color:#8FB3DE;font-weight:700;margin-bottom:12px">But only half</p><p>The other half is the party's own: whom it speaks for and what it keeps caring about.</p></div>
+<div style="flex:1;border-top:2px solid #4A5D72;padding-top:24px"><p style="color:#F6F4EF;font-weight:700;margin-bottom:12px">So ask first</p><p>Which side is this party sitting on today?</p></div>
+</div>
+<aside>一句话：联邦议院的辩论，一半是两种工作的分工，一半是真实的信念之争。像辩论赛：正方反方是抽签定的，你不一定认同，但坐到那个位置就得捍卫它、反驳对方。议会也有这种感觉，但只占一半。另一半是党自己的东西：替谁说话、一直关心什么，换边也不变。所以听一段辩论，先问一句：这个党今天坐在哪边？分得清这两半，才看得懂政党到底在争什么。</aside>
+</section>

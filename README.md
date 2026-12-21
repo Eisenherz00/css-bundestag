@@ -11,6 +11,8 @@ A DIP API key (https://dip.bundestag.de/über-dip/hilfe/api) goes into `.env` as
 ```bash
 python scripts/01_fetch_dip.py --start 2017-10-24 --end 2026-11-30 --snapshot dip_2026-12-07  # raw protocols, data/raw/
 python scripts/02_build_speeches.py   # data/processed/speeches.csv, debates.csv
+python scripts/03_classify.py         # out-of-fold classifier scores, results/scores_*.csv
+python scripts/04_evaluate.py         # within-debate AUC (RQ1) and checks of the measure, results/*.csv
 ```
 
 `data/` is not in the repository (raw downloads and derived tables); the scripts rebuild it.
@@ -22,7 +24,7 @@ The prepared data is attached to the GitHub release
 [`data-v2`](https://github.com/Eisenherz00/css-bundestag/releases/tag/data-v2):
 
 ```bash
-python scripts/00_download_data.py         # data/processed/, ready for analysis
+python scripts/00_download_data.py         # data/processed/ -> run 03-04 directly
 python scripts/00_download_data.py --raw   # also data/raw/dip*/ -> run 02 without an API key
 ```
 
